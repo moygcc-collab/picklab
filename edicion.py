@@ -1,6 +1,6 @@
 # ============================================
 # EDICION DE PICKLAB
-# Edicion: jueves 26 de noviembre de 2026 (NFL semana 12 de jueves a lunes, NHL viernes, Premier y LaLiga)
+# Edicion: lunes 30 de noviembre de 2026 (NHL lunes y lineas NFL semana 13)
 #
 # Aqui van los datos que se juntan a mano (estadisticas, contexto y, si la API
 # no los trae, momios). La decision de cada pick la toma motor.py.
@@ -17,8 +17,8 @@ import motor
 import api_picks
 import historial
 
-EDICION = "jueves 26 de noviembre"
-FECHA_EDICION = "2026-11-26"  # para el historial (AAAA-MM-DD)
+EDICION = "lunes 30 de noviembre"
+FECHA_EDICION = "2026-11-30"  # para el historial (AAAA-MM-DD)
 
 sin_comision = motor.sin_comision
 
@@ -30,8 +30,8 @@ def texto_linea(punto):
 
 # ---------- NBA: props de esta noche ----------
 
-# Jueves 26 nov (Thanksgiving): no hay NBA. Viernes 27: 11 partidos, pero los props todavia no estaban publicados
-# (Covers y BettingPros seguian con los del 25 nov), asi que no entran props NBA en esta edicion.
+# Lunes 30 nov: no se encontraron props NBA de hoy con linea y momio verificados (las paginas disponibles eran de otras fechas),
+# asi que no entran props NBA en esta edicion.
 SAO = "ScoresAndOdds"
 PROPS_NBA = [
 ]
@@ -39,7 +39,7 @@ PROPS_NBA = [
 
 # ---------- NFL semana 11: props de jugadores ----------
 # Mismo formato. Valores: todos los partidos que jugo en 2026 (NFL.com game logs), del mas viejo al mas nuevo.
-# Semana 12: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
+# Semana 13: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
 PROPS_NFL = [
 ]
 
@@ -65,93 +65,82 @@ DRAFTEA = [
 ]
 
 
-# ---------- NFL: Monday Night Football (semana 11) ----------
-# Equipo: (partidos jugados, puntos a favor, puntos en contra)  ESPN standings (semana 11 completa, con el MNF)
+# ---------- NFL: lineas de la semana 13 ----------
+# Equipo: (partidos jugados, puntos a favor, puntos en contra)
+# Base: ESPN UK (incluye jueves y viernes de la semana 12) + marcadores del domingo 29 nov de NFL.com
+# (NYG 34-30 IND, BAL 23-26 HOU, ATL 14-28 MIN, NO 9-19 CIN, NYJ 23-12 MIA, TEN 20-37 JAX).
+# NE, LAC, WSH, ARI, SEA, SF, LV y CLE quedan sin su partido del domingo (no se encontro el marcador verificado).
 NFL_EQUIPOS = {
-    "BUF": ("Bills", 10, 313, 208), "MIA": ("Dolphins", 10, 157, 250), "NE": ("Patriots", 10, 221, 242),
-    "NYJ": ("Jets", 11, 221, 278), "CLE": ("Browns", 10, 188, 220), "PIT": ("Steelers", 10, 214, 201),
-    "BAL": ("Ravens", 11, 242, 294), "CIN": ("Bengals", 10, 298, 215), "TEN": ("Titans", 10, 197, 290),
-    "IND": ("Colts", 11, 211, 297), "HOU": ("Texans", 10, 259, 222), "JAX": ("Jaguars", 10, 287, 167),
-    "LAC": ("Chargers", 10, 168, 266), "DEN": ("Broncos", 10, 236, 210), "KC": ("Chiefs", 10, 271, 163),
-    "LV": ("Raiders", 11, 275, 327), "PHI": ("Eagles", 10, 167, 237), "WSH": ("Commanders", 10, 218, 243),
-    "NYG": ("Giants", 10, 226, 214), "DAL": ("Cowboys", 11, 337, 312), "MIN": ("Vikings", 10, 186, 161),
-    "GB": ("Packers", 11, 239, 247), "CHI": ("Bears", 10, 262, 197), "DET": ("Lions", 10, 288, 220),
-    "ATL": ("Falcons", 10, 201, 258), "NO": ("Saints", 10, 215, 257), "TB": ("Buccaneers", 10, 223, 209),
+    "BUF": ("Bills", 11, 326, 218), "MIA": ("Dolphins", 11, 169, 273), "NE": ("Patriots", 10, 221, 242),
+    "NYJ": ("Jets", 12, 244, 290), "CLE": ("Browns", 10, 188, 220), "PIT": ("Steelers", 11, 241, 206),
+    "BAL": ("Ravens", 12, 265, 320), "CIN": ("Bengals", 11, 317, 224), "TEN": ("Titans", 11, 217, 327),
+    "IND": ("Colts", 12, 241, 331), "HOU": ("Texans", 11, 285, 245), "JAX": ("Jaguars", 11, 324, 187),
+    "LAC": ("Chargers", 10, 168, 266), "DEN": ("Broncos", 11, 241, 237), "KC": ("Chiefs", 11, 281, 176),
+    "LV": ("Raiders", 11, 275, 327), "PHI": ("Eagles", 11, 206, 275), "WSH": ("Commanders", 10, 218, 243),
+    "NYG": ("Giants", 11, 260, 244), "DAL": ("Cowboys", 12, 375, 351), "MIN": ("Vikings", 11, 214, 175),
+    "GB": ("Packers", 11, 239, 247), "CHI": ("Bears", 11, 301, 232), "DET": ("Lions", 11, 323, 259),
+    "ATL": ("Falcons", 11, 215, 286), "NO": ("Saints", 11, 224, 276), "TB": ("Buccaneers", 10, 223, 209),
     "CAR": ("Panthers", 10, 254, 269), "ARI": ("Cardinals", 11, 191, 323), "SEA": ("Seahawks", 10, 223, 175),
     "LAR": ("Rams", 11, 274, 200), "SF": ("49ers", 10, 316, 206),
 }
 
 # visitante, local, spread del local, momio visitante, momio local, total, over, under, hora UTC, neutral
-# Semana 12 (jueves 26 a lunes 30 nov): DraftKings en VegasInsider (actualizado 24 nov; las lineas se pueden mover)
-# Panthers @ Buccaneers (MNF) no entra: la pagina lo marcaba raro como "Final"
+# Semana 13 (jueves 3 a lunes 7 dic): consenso de VegasInsider (actualizado 30 nov); local/visitante segun CBS Sports.
+# Monday Night Football de hoy (Panthers @ Buccaneers) no entra: no se encontro el momio actual de los dos lados de una casa.
+CASA_NFL = "Consenso VegasInsider"
 NFL_PARTIDOS = [
-    ("CHI", "DET", 1.5, -104, -115, 56.5, -106, -113, "2026-11-26T18:00:00Z", False),
-    ("PHI", "DAL", -8.5, -108, -111, 49.5, -113, -107, "2026-11-26T21:30:00Z", False),
-    ("KC", "BUF", -3, -120, 100, 45.5, -113, -107, "2026-11-27T01:20:00Z", False),
-    ("DEN", "PIT", 4.5, -109, -110, 36.5, -119, -101, "2026-11-27T20:00:00Z", False),
-    ("NYG", "IND", 6, -109, -110, 41.5, -111, -108, "2026-11-29T18:00:00Z", False),
-    ("BAL", "HOU", -6.5, -107, -112, 47.5, -106, -113, "2026-11-29T18:00:00Z", False),
-    ("ATL", "MIN", -7, -119, -101, 41.5, -109, -110, "2026-11-29T18:00:00Z", False),
-    ("NO", "CIN", -10, -113, -106, 49.5, -111, -108, "2026-11-29T18:00:00Z", False),
-    ("NYJ", "MIA", 4.5, -105, -115, 40.5, -104, -115, "2026-11-29T18:00:00Z", False),
-    ("TEN", "JAX", -14.5, -116, -104, 49.5, -106, -113, "2026-11-29T18:00:00Z", False),
-    ("NE", "LAC", 1.5, -102, -118, 35.5, -109, -110, "2026-11-29T21:05:00Z", False),
-    ("WSH", "ARI", 6.5, -118, -102, 41.5, -111, -108, "2026-11-29T21:25:00Z", False),
-    ("SEA", "SF", -2.5, -101, -119, 44.5, -109, -110, "2026-11-29T21:25:00Z", False),
-    ("LV", "CLE", -4.5, -114, -105, 40.5, -103, -117, "2026-11-30T01:20:00Z", False),
+    ("KC", "LAR", 1.5, -107, -112, 43.5, -106, -113, "2026-12-04T01:15:00Z", False),
+    ("LAC", "TB", -6.5, -104, -115, 40.5, -110, -109, "2026-12-06T18:00:00Z", False),
+    ("SF", "NYG", 6, -109, -110, 45.5, -113, -106, "2026-12-06T18:00:00Z", False),
+    ("JAX", "CHI", -3.5, -112, -107, 49.5, -111, -108, "2026-12-06T18:00:00Z", False),
+    ("GB", "NO", 6.5, -112, -107, 45.5, -104, -116, "2026-12-06T18:00:00Z", False),
+    ("DET", "ATL", 4.5, -110, -110, 51.5, -102, -117, "2026-12-06T18:00:00Z", False),
+    ("CIN", "CLE", 5.5, -112, -107, 45.5, -110, -110, "2026-12-06T18:00:00Z", False),
+    ("WSH", "TEN", 5.5, -114, -106, 48.5, -115, -104, "2026-12-06T18:00:00Z", False),
+    ("MIA", "DEN", -14.5, -107, -112, 37.5, -114, -105, "2026-12-06T21:05:00Z", False),
+    ("PHI", "ARI", 3.5, -105, -115, 38.5, -106, -113, "2026-12-06T21:05:00Z", False),
+    ("BUF", "NE", 10.5, -110, -109, 44.5, -109, -110, "2026-12-06T21:25:00Z", False),
+    ("CAR", "MIN", -5.5, -110, -110, 43.5, -110, -110, "2026-12-06T21:25:00Z", False),
+    ("HOU", "PIT", 3, -110, -110, 41.5, -110, -109, "2026-12-07T01:20:00Z", False),
+    ("DAL", "SEA", -6.5, -105, -115, 51.5, -105, -114, "2026-12-08T01:15:00Z", False),
 ]
 
 
 # ---------- NHL de hoy: totales ----------
-# (partidos, goles a favor, goles en contra)  ESPN standings (hasta el 25 nov)
+# (partidos, goles a favor, goles en contra)  ESPN standings (30 nov)
 NHL_EQUIPOS = {
-    "BOS": ("Bruins", 23, 83, 61), "BUF": ("Sabres", 24, 73, 83), "DET": ("Red Wings", 23, 60, 71),
-    "FLA": ("Panthers", 24, 76, 71), "MTL": ("Canadiens", 25, 78, 73), "OTT": ("Senators", 25, 81, 71),
-    "TB": ("Lightning", 23, 84, 68), "TOR": ("Maple Leafs", 26, 82, 92), "CAR": ("Hurricanes", 24, 100, 55),
-    "CBJ": ("Blue Jackets", 22, 56, 71), "NJ": ("Devils", 24, 91, 75), "NYI": ("Islanders", 23, 73, 67),
-    "NYR": ("Rangers", 23, 69, 63), "PHI": ("Flyers", 26, 67, 88), "PIT": ("Penguins", 23, 67, 81),
-    "WSH": ("Capitals", 21, 72, 83), "CHI": ("Blackhawks", 24, 64, 96), "COL": ("Avalanche", 23, 90, 68),
-    "DAL": ("Stars", 23, 65, 56), "MIN": ("Wild", 26, 95, 58), "NSH": ("Predators", 23, 71, 69),
-    "STL": ("Blues", 24, 82, 77), "UTA": ("Mammoth", 25, 82, 85), "WPG": ("Jets", 25, 79, 84),
-    "ANA": ("Ducks", 25, 89, 95), "CGY": ("Flames", 25, 61, 86), "EDM": ("Oilers", 27, 104, 82),
-    "LA": ("Kings", 22, 60, 71), "SJ": ("Sharks", 26, 71, 94), "SEA": ("Kraken", 21, 70, 73),
-    "VAN": ("Canucks", 26, 74, 114), "VGK": ("Golden Knights", 26, 90, 78),
+    "BOS": ("Bruins", 25, 86, 68), "BUF": ("Sabres", 26, 81, 90), "DET": ("Red Wings", 26, 69, 75),
+    "FLA": ("Panthers", 27, 85, 78), "MTL": ("Canadiens", 27, 80, 85), "OTT": ("Senators", 28, 92, 81),
+    "TB": ("Lightning", 26, 89, 78), "TOR": ("Maple Leafs", 28, 87, 96), "CAR": ("Hurricanes", 26, 106, 58),
+    "CBJ": ("Blue Jackets", 24, 58, 76), "NJ": ("Devils", 27, 101, 81), "NYI": ("Islanders", 26, 79, 73),
+    "NYR": ("Rangers", 26, 72, 70), "PHI": ("Flyers", 29, 76, 99), "PIT": ("Penguins", 24, 85, 90),
+    "WSH": ("Capitals", 26, 79, 92), "CHI": ("Blackhawks", 27, 72, 100), "COL": ("Avalanche", 26, 106, 74),
+    "DAL": ("Stars", 26, 76, 68), "MIN": ("Wild", 29, 103, 69), "NSH": ("Predators", 26, 82, 78),
+    "STL": ("Blues", 27, 90, 87), "UTA": ("Mammoth", 28, 96, 100), "WPG": ("Jets", 28, 87, 89),
+    "ANA": ("Ducks", 28, 103, 105), "CGY": ("Flames", 28, 70, 95), "EDM": ("Oilers", 29, 109, 88),
+    "LA": ("Kings", 24, 70, 78), "SJ": ("Sharks", 29, 78, 108), "SEA": ("Kraken", 24, 77, 81),
+    "VAN": ("Canucks", 28, 77, 124), "VGK": ("Golden Knights", 28, 97, 84),
 }
 
 # visitante, local, linea, over, under, hora UTC
-# Viernes 27 nov: 15 partidos, pero solo Maple Leafs @ Bruins tiene casa con los dos lados (bet365 via Covers)
+# Lunes 30 nov: totales de SportsLine (sin casa nombrada). Hurricanes @ Rangers y Flyers @ Maple Leafs
+# tienen linea entera (6) y el modelo no maneja el empate exacto, asi que no entran.
+CASA_NHL = "SportsLine"
 NHL_PARTIDOS = [
-    ("TOR", "BOS", 6.5, -123, 103, "2026-11-27T18:00:00Z"),
+    ("OTT", "NSH", 5.5, -130, 108, "2026-11-30T18:00:00Z"),
+    ("CBJ", "PIT", 6.5, -101, -121, "2026-12-01T00:00:00Z"),
+    ("CHI", "WPG", 6.5, 107, -129, "2026-12-01T00:30:00Z"),
+    ("MTL", "UTA", 6.5, -112, -108, "2026-12-01T02:30:00Z"),
 ]
 
 
-# ---------- Futbol (27 al 30 nov): totales ----------
-# Equipo: (partidos, goles a favor, goles en contra)  Tablas: soccernews.com (26 nov)
-# Momios: DraftKings en ESPN. local, visitante, linea, over, under, hora UTC
-# Solo entran partidos con los dos lados claros (sin un segundo precio distinto en la pagina)
-EPL_EQUIPOS = {
-    "Arsenal": (11, 17, 7), "Brighton": (11, 26, 9), "Man City": (11, 22, 14), "Liverpool": (11, 18, 10),
-    "Bournemouth": (11, 18, 14), "Brentford": (11, 20, 11), "Leeds": (11, 14, 9), "Chelsea": (11, 20, 20),
-    "Everton": (11, 12, 14), "Tottenham": (11, 12, 11), "Hull City": (11, 13, 11), "Aston Villa": (11, 14, 17),
-    "Newcastle": (11, 15, 18), "Coventry": (11, 13, 21), "Fulham": (11, 11, 13), "Ipswich": (11, 15, 22),
-    "Nottm Forest": (11, 9, 15), "Sunderland": (11, 8, 17), "Man United": (11, 14, 23), "Crystal Palace": (11, 12, 27),
-}
-EPL_PARTIDOS = [
-    ("Arsenal", "Man City", 2.5, -140, 110, "2026-11-29T16:30:00Z"),
-    ("Sunderland", "Tottenham", 2.5, -105, -125, "2026-11-29T14:05:00Z"),
-]
-
-LALIGA_EQUIPOS = {
-    "Barcelona": (13, 51, 15), "Real Madrid": (13, 33, 11), "Atletico Madrid": (13, 26, 10), "Real Betis": (13, 21, 16),
-    "Real Sociedad": (13, 23, 23), "Sevilla": (13, 18, 20), "Racing Santander": (13, 20, 32), "Athletic Club": (12, 15, 12),
-    "Alaves": (13, 18, 18), "Villarreal": (13, 19, 18), "Espanyol": (13, 14, 14), "Deportivo La Coruna": (13, 16, 17),
-    "Osasuna": (13, 13, 23), "Celta": (13, 11, 12), "Levante": (13, 17, 22), "Rayo Vallecano": (12, 15, 22),
-    "Valencia": (13, 9, 20), "Getafe": (13, 8, 21), "Elche": (13, 15, 21), "Malaga": (13, 9, 24),
-}
-LALIGA_PARTIDOS = [
-    ("Real Sociedad", "Sevilla", 2.5, -130, 100, "2026-11-29T20:00:00Z"),
-]
-# Serie A y Bundesliga: no se encontraron momios con los dos lados claros. Liga MX: liguilla sin momios encontrados.
+# ---------- Futbol: totales ----------
+# Lunes 30 nov a miercoles 2 dic: no se encontraron partidos con total y momios de los dos lados verificados.
+# Para agregar una liga: tabla (partidos, goles a favor, goles en contra) y partidos (local, visitante, linea, over, under, hora UTC).
+EPL_EQUIPOS = {}
+EPL_PARTIDOS = []
+LALIGA_EQUIPOS = {}
+LALIGA_PARTIDOS = []
 
 
 # ---------- Ultimo enfrentamiento ----------
@@ -238,10 +227,6 @@ CONTEXTO_JUGADOR = {
 
 # Por partido (clave "evento" o, para la API, el texto "Visitante @ Local")
 CONTEXTO_EVENTO = {
-    "nfl_NE_LAC": [ajuste("Under", 0.02, "Patriots sin Drake Maye (QB, fuera la semana 12): juega Tommy DeVito"),
-                   ajuste("Chargers", 0.01, "Patriots sin su QB titular Drake Maye")],
-    "nfl_BAL_HOU": [ajuste("Under", 0.01, "Ravens sin Lamar Jackson (pulgar): juega Jacoby Brissett"),
-                    ajuste("Texans", 0.01, "Ravens sin su QB titular Lamar Jackson")],
 }
 
 # Estadisticas por liga para el modelo de los picks de la API (pj, a favor, en contra).
@@ -378,9 +363,9 @@ def picks_nfl():
         expl = ("Con sus puntos a favor y en contra de la temporada proyectamos " + nl + " " + str(round(pts_loc, 1)) +
                 " y " + nv + " " + str(round(pts_vis, 1)) + ": " + str(round(proy_total, 1)) + " puntos")
         a = pick_equipo(evento, "NFL", "NFL", partido, fecha, "Totales", "Total de puntos", "Over " + texto_linea(total),
-                        m_over, p_over_m, p_over, muestra, expl, {"lado": "Over"}, "DraftKings")
+                        m_over, p_over_m, p_over, muestra, expl, {"lado": "Over"}, CASA_NFL)
         b = pick_equipo(evento, "NFL", "NFL", partido, fecha, "Totales", "Total de puntos", "Under " + texto_linea(total),
-                        m_under, p_under_m, 1 - p_over, muestra, expl, {"lado": "Under"}, "DraftKings")
+                        m_under, p_under_m, 1 - p_over, muestra, expl, {"lado": "Under"}, CASA_NFL)
         salida.append(mejor_de(a, b))
 
         p_vis_m, p_loc_m = sin_comision(m_vis, m_loc)
@@ -389,9 +374,9 @@ def picks_nfl():
         s_vis = ("+" if -spread_loc > 0 else "") + texto_linea(-spread_loc)
         expl = "Proyectamos que " + nl + " termine con margen de " + ("+" if margen > 0 else "") + str(round(margen, 1)) + " puntos"
         a = pick_equipo(evento, "NFL", "NFL", partido, fecha, "Spreads", "Spread", nl + " " + s_loc, m_loc, p_loc_m, p_loc,
-                        muestra, expl, {"equipo_pick": nl, "rival_pick": nv}, "DraftKings")
+                        muestra, expl, {"equipo_pick": nl, "rival_pick": nv}, CASA_NFL)
         b = pick_equipo(evento, "NFL", "NFL", partido, fecha, "Spreads", "Spread", nv + " " + s_vis, m_vis, p_vis_m, 1 - p_loc,
-                        muestra, expl, {"equipo_pick": nv, "rival_pick": nl}, "DraftKings")
+                        muestra, expl, {"equipo_pick": nv, "rival_pick": nl}, CASA_NFL)
         salida.append(mejor_de(a, b))
     return salida
 
@@ -410,8 +395,8 @@ def picks_nhl():
                 str(round(lam_loc, 2)) + ", " + nv + " " + str(round(lam_vis, 2)) + ")")
         evento = "nhl_" + vis + "_" + loc
         args = (evento, "NHL", "NHL", nv + " @ " + nl, fecha, "Totales", "Total de goles")
-        a = pick_equipo(*args, "Over " + texto_linea(total), m_over, p_over_m, p_over, min(gv, gl), expl, {"lado": "Over"}, "DraftKings")
-        b = pick_equipo(*args, "Under " + texto_linea(total), m_under, p_under_m, 1 - p_over, min(gv, gl), expl, {"lado": "Under"}, "DraftKings")
+        a = pick_equipo(*args, "Over " + texto_linea(total), m_over, p_over_m, p_over, min(gv, gl), expl, {"lado": "Over"}, CASA_NHL)
+        b = pick_equipo(*args, "Under " + texto_linea(total), m_under, p_under_m, 1 - p_over, min(gv, gl), expl, {"lado": "Under"}, CASA_NHL)
         salida.append(mejor_de(a, b))
     return salida
 
@@ -481,7 +466,7 @@ def main():
         candidatos += picks_nhl()
         contar("NHL", "NHL", len(NHL_PARTIDOS))
     for liga, (equipos, partidos, prefijo, clave_api, casa) in FUTBOL_LIGAS.items():
-        if not api_picks.hay_api(clave_api):
+        if partidos and not api_picks.hay_api(clave_api):
             candidatos += picks_futbol(liga, equipos, partidos, prefijo, casa)
             contar("Futbol", liga, len(partidos))
 
@@ -604,27 +589,20 @@ def main():
               ", ".join(str(p["linea"]) + " " + str(p["prob"]) + "% (" + str(p["aciertos"]) + "/" + str(p["partidos"]) + ", min " + str(p["momio_minimo"]) + ")" for p in e["pasos"]))
 
 
-NOTA = ("Edicion del " + EDICION + " (Thanksgiving): NFL semana 12 completa de jueves a domingo (14 partidos, spread y total), "
-        "Maple Leafs @ Bruins en NHL y futbol del fin de semana (Arsenal-City y Sunderland-Tottenham en Premier, "
-        "Real Sociedad-Sevilla en LaLiga). Hoy no hay NBA y los props del viernes todavia no salian. "
-        "Contexto: Patriots sin Drake Maye y Ravens sin Lamar Jackson. Lineas NFL de DraftKings del 24 nov: revisa tu casa antes de apostar. "
+NOTA = ("Edicion del " + EDICION + ": lineas NFL de la semana 13 (14 partidos, spread y total, del jueves 3 al lunes 7 dic) "
+        "y 4 totales NHL de hoy. Monday Night Football (Panthers @ Buccaneers) no entra porque no encontramos el momio actual "
+        "de los dos lados; tampoco hubo props NBA ni futbol con datos verificados. Lineas NFL del consenso de VegasInsider del 30 nov: "
+        "pueden moverse en la semana, revisa tu casa antes de apostar. "
         "Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.")
 
 FUENTES = [
-    ["VegasInsider - momios NFL por casa (DraftKings)", "https://www.vegasinsider.com/nfl/odds/las-vegas/"],
-    ["VegasInsider - semana 12 NFL", "https://www.vegasinsider.com/nfl/nfl-week-12-odds-2026/"],
-    ["ESPN - tabla NFL", "https://www.espn.com/nfl/standings/_/sort/wins"],
-    ["NBC Sports - reporte de lesiones semana 12 (Drake Maye)", "https://www.nbcsports.com/fantasy/football/news/nfl-week-12-injury-report-drake-mayes-updated-timeline-dalton-kincaid-returns-to-practice-and-more"],
-    ["SI - Patriots semana 12", "https://www.si.com/nfl/patriots/onsi/patriots-week-12-injury-report-potential-battle-of-the-backup-qbs"],
-    ["Blitz Sports - lesiones semana 12", "https://blitzsportsmedia.com/week-12-injury-report-herbert-purdy-playing/"],
-    ["Covers - Maple Leafs @ Bruins", "https://www.covers.com/sport/hockey/nhl/matchup/382676/picks"],
+    ["VegasInsider - momios NFL semana 13", "https://www.vegasinsider.com/nfl/nfl-week-13-odds-2026/"],
+    ["CBS Sports - calendario NFL semana 13", "https://www.cbssports.com/nfl/schedule/2026/regular/13/"],
+    ["ESPN UK - tabla NFL (puntos a favor y en contra)", "https://www.espn.co.uk/nfl/table/_/sort/pointsfor"],
+    ["NFL.com - resultados del domingo semana 12", "https://www.nfl.com/news/2026-nfl-season-week-12-what-we-learned-from-sunday-s-games"],
+    ["SportsLine - momios NHL de hoy", "https://www.sportsline.com/nhl/odds/"],
+    ["BettingNews - Senators @ Predators", "https://www.bettingnews.com/nhl/matchup/2026-11-30-ottawa_senators-nashville_predators-n-1/"],
     ["ESPN - tabla NHL", "https://www.espn.com/nhl/standings/_/view"],
-    ["Daily Faceoff - calendario NHL 27 nov", "https://www.dailyfaceoff.com/nhl-daily-schedule/2026-11-27"],
-    ["ESPN - Arsenal vs Man City momios", "https://www.espn.com/soccer/odds/_/gameId/401878753"],
-    ["ESPN - Sunderland vs Tottenham momios", "https://www.espn.com/soccer/odds/_/gameId/401879224"],
-    ["ESPN - Real Sociedad vs Sevilla momios", "https://www.espn.com/soccer/odds/_/gameId/401882788"],
-    ["Soccernews - tabla Premier League", "https://www.soccernews.com/soccer-stats/english-premier-league/league-table/2026-27/"],
-    ["Soccernews - tabla LaLiga", "https://www.soccernews.com/soccer-stats/la-liga/league-table/2026-27/"],
 ]
 
 if __name__ == "__main__":

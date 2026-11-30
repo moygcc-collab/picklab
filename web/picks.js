@@ -1,65 +1,37 @@
 window.PICKS = {
- "actualizado": "2026-11-26 09:52",
+ "actualizado": "2026-11-30 06:45",
  "prueba": false,
  "manual": true,
  "api": false,
- "nota": "Edicion del jueves 26 de noviembre (Thanksgiving): NFL semana 12 completa de jueves a domingo (14 partidos, spread y total), Maple Leafs @ Bruins en NHL y futbol del fin de semana (Arsenal-City y Sunderland-Tottenham en Premier, Real Sociedad-Sevilla en LaLiga). Hoy no hay NBA y los props del viernes todavia no salian. Contexto: Patriots sin Drake Maye y Ravens sin Lamar Jackson. Lineas NFL de DraftKings del 24 nov: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
+ "nota": "Edicion del lunes 30 de noviembre: lineas NFL de la semana 13 (14 partidos, spread y total, del jueves 3 al lunes 7 dic) y 4 totales NHL de hoy. Monday Night Football (Panthers @ Buccaneers) no entra porque no encontramos el momio actual de los dos lados; tampoco hubo props NBA ni futbol con datos verificados. Lineas NFL del consenso de VegasInsider del 30 nov: pueden moverse en la semana, revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
  "fuentes": [
   [
-   "VegasInsider - momios NFL por casa (DraftKings)",
-   "https://www.vegasinsider.com/nfl/odds/las-vegas/"
+   "VegasInsider - momios NFL semana 13",
+   "https://www.vegasinsider.com/nfl/nfl-week-13-odds-2026/"
   ],
   [
-   "VegasInsider - semana 12 NFL",
-   "https://www.vegasinsider.com/nfl/nfl-week-12-odds-2026/"
+   "CBS Sports - calendario NFL semana 13",
+   "https://www.cbssports.com/nfl/schedule/2026/regular/13/"
   ],
   [
-   "ESPN - tabla NFL",
-   "https://www.espn.com/nfl/standings/_/sort/wins"
+   "ESPN UK - tabla NFL (puntos a favor y en contra)",
+   "https://www.espn.co.uk/nfl/table/_/sort/pointsfor"
   ],
   [
-   "NBC Sports - reporte de lesiones semana 12 (Drake Maye)",
-   "https://www.nbcsports.com/fantasy/football/news/nfl-week-12-injury-report-drake-mayes-updated-timeline-dalton-kincaid-returns-to-practice-and-more"
+   "NFL.com - resultados del domingo semana 12",
+   "https://www.nfl.com/news/2026-nfl-season-week-12-what-we-learned-from-sunday-s-games"
   ],
   [
-   "SI - Patriots semana 12",
-   "https://www.si.com/nfl/patriots/onsi/patriots-week-12-injury-report-potential-battle-of-the-backup-qbs"
+   "SportsLine - momios NHL de hoy",
+   "https://www.sportsline.com/nhl/odds/"
   ],
   [
-   "Blitz Sports - lesiones semana 12",
-   "https://blitzsportsmedia.com/week-12-injury-report-herbert-purdy-playing/"
-  ],
-  [
-   "Covers - Maple Leafs @ Bruins",
-   "https://www.covers.com/sport/hockey/nhl/matchup/382676/picks"
+   "BettingNews - Senators @ Predators",
+   "https://www.bettingnews.com/nhl/matchup/2026-11-30-ottawa_senators-nashville_predators-n-1/"
   ],
   [
    "ESPN - tabla NHL",
    "https://www.espn.com/nhl/standings/_/view"
-  ],
-  [
-   "Daily Faceoff - calendario NHL 27 nov",
-   "https://www.dailyfaceoff.com/nhl-daily-schedule/2026-11-27"
-  ],
-  [
-   "ESPN - Arsenal vs Man City momios",
-   "https://www.espn.com/soccer/odds/_/gameId/401878753"
-  ],
-  [
-   "ESPN - Sunderland vs Tottenham momios",
-   "https://www.espn.com/soccer/odds/_/gameId/401879224"
-  ],
-  [
-   "ESPN - Real Sociedad vs Sevilla momios",
-   "https://www.espn.com/soccer/odds/_/gameId/401882788"
-  ],
-  [
-   "Soccernews - tabla Premier League",
-   "https://www.soccernews.com/soccer-stats/english-premier-league/league-table/2026-27/"
-  ],
-  [
-   "Soccernews - tabla LaLiga",
-   "https://www.soccernews.com/soccer-stats/la-liga/league-table/2026-27/"
   ]
  ],
  "reglas": {
@@ -99,11 +71,8 @@ window.PICKS = {
   },
   "Futbol": {
    "picks": 0,
-   "partidos": 3,
-   "ligas": [
-    "Premier League",
-    "LaLiga"
-   ]
+   "partidos": 0,
+   "ligas": []
   },
   "MLB": {
    "picks": 0,
@@ -112,7 +81,7 @@ window.PICKS = {
   },
   "NHL": {
    "picks": 0,
-   "partidos": 1,
+   "partidos": 4,
    "ligas": [
     "NHL"
    ]
