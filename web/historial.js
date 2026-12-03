@@ -1,5 +1,5 @@
 window.HISTORIAL = {
- "actualizado": "2026-11-30 06:45",
+ "actualizado": "2026-12-03 09:49",
  "total": {
   "ganados": 20,
   "perdidos": 26,
