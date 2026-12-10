@@ -1,125 +1,97 @@
 window.PICKS = {
- "actualizado": "2026-12-07 06:49",
+ "actualizado": "2026-12-10 09:49",
  "prueba": false,
  "manual": true,
  "api": false,
- "nota": "Edicion del lunes 7 de diciembre (a mano, sin la API): Monday Night Football Cowboys @ Seahawks (consenso de VegasInsider), totales de la semana 14 de la NFL (apertura de DraftKings; el spread no entra porque solo se publico el momio del favorito), 4 props NBA de hoy (solo el Over tenia momio), 4 totales NHL de hoy (DraftKings) y 11 partidos de la jornada 6 de la Champions (8 y 9 dic). La tabla NFL suma los marcadores del domingo a la tabla de ESPN. Varios momios son de dias anteriores: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
+ "nota": "Edicion del jueves 10 de diciembre (a mano, sin la API): NFL semana 14 completa de jueves a lunes (spread y total con consenso de VegasInsider del 9 dic), 3 props NBA de hoy (solo un lado del momio), 11 totales NHL de hoy (DraftKings), 9 partidos de Premier y 8 de Serie A del fin de semana (bet365). Drake Maye (NE) esta fuera para el TNF. LaLiga y Bundesliga no entraron: no encontramos momios de una casa con nombre. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
  "fuentes": [
   [
-   "VegasInsider - Cowboys @ Seahawks",
-   "https://www.vegasinsider.com/nfl/cowboys-vs-seahawks-prediction-odds-december-7-2026/"
+   "VegasInsider - momios NFL semana 14",
+   "https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/"
   ],
   [
-   "Seahawks.com - reporte de lesiones semana 13",
-   "https://www.seahawks.com/news/week-13-injury-report-seahawks-vs-cowboys"
+   "ESPN - Seahawks 36-10 Cowboys",
+   "https://www.espn.com/nfl/recap?gameId=401873108"
   ],
   [
-   "SI - momios de apertura NFL semana 14 (DraftKings)",
-   "https://www.si.com/betting/nfl-week-14-opening-odds-for-every-game-49ers-favored-vs-rams-bengals-favored-vs-chiefs-bills-favored-on-snf-2026"
+   "Fox Sports - box score Cowboys @ Seahawks",
+   "https://www.foxsports.com/nfl/week-13-dallas-cowboys-vs-seattle-seahawks-dec-07-2026-game-boxscore-11310"
+  ],
+  [
+   "NFL.com - reporte de lesiones semana 14",
+   "https://www.nfl.com/news/nfl-week-14-injury-report-2026-season"
+  ],
+  [
+   "CBS Sports - lesiones semana 14",
+   "https://www.cbssports.com/nfl/news/nfl-week-14-injuries-update-on-jahmyr-gibbs-joe-burrow-cam-skattebo-more/"
   ],
   [
    "ESPN UK - tabla NFL",
    "https://www.espn.co.uk/nfl/table/_/group/league"
   ],
   [
-   "CBS Sports - marcadores NFL semana 13",
-   "https://www.cbssports.com/nfl/scoreboard/"
+   "49ers.com - 49ers 27-7 Rams",
+   "https://www.49ers.com/news/49ers-open-2026-with-27-7-win-over-rams-in-melbourne-takeaways-from-larvssf"
   ],
   [
-   "NFL.com - semana 13",
-   "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games"
+   "Covers - Thunder @ Suns props",
+   "https://www.covers.com/sport/basketball/nba/matchup/396510/picks"
   ],
   [
-   "BettingPros - Siakam",
-   "https://www.bettingpros.com/articles/nba-picks-predictions-monday-12-7-2026/"
+   "FanDuel Research - props NBA 10 dic",
+   "https://www.fanduel.com/research/nba-props-today-prop-bets-thursday-dec-10"
   ],
   [
-   "Dimers - props NBA 7 dic",
-   "https://www.dimers.com/nba/news/nba-player-props-12-07-2026-ac"
+   "Dimers - props NBA 10 dic",
+   "https://www.dimers.com/nba/news/nba-player-props-12-10-2026-ac"
   ],
   [
-   "RotoBaller - props NBA 7 dic",
-   "https://www.rotoballer.com/best-nba-player-prop-bets-for-today-12-7-26/2014778"
+   "ESPN - game log Shai Gilgeous-Alexander",
+   "https://africa.espn.com/nba/player/gamelog/_/id/4278073/shai-gilgeous-alexander"
   ],
   [
-   "ESPN - game log Pascal Siakam",
-   "https://africa.espn.com/nba/player/gamelog/_/id/3149673/pascal-siakam"
+   "ESPN - game log James Harden",
+   "https://www.espn.com/nba/player/gamelog/_/id/3992"
   ],
   [
-   "ESPN - game log Brandon Miller",
-   "https://www.espn.com/nba/player/gamelog/_/id/4433287"
+   "ESPN - game log Amen Thompson",
+   "https://www.espn.com/nba/player/gamelog/_/id/4684740"
   ],
   [
-   "ESPN - game log Jakob Poeltl",
-   "https://africa.espn.com/nba/player/gamelog/_/id/3134908/jakob-poeltl"
+   "SportsbookReview - totales NHL (DraftKings)",
+   "https://www.sportsbookreview.com/betting-odds/nhl-hockey/totals/full-game"
   ],
   [
-   "ESPN - game log Matas Buzelis",
-   "https://www.espn.com/nba/player/gamelog/_/id/4711294"
+   "ESPN - previa NHL 10 dic",
+   "https://www.espn.com/nhl/story/_/id/50733011/nhl-2026-27-tonight-games-schedule-matchups-stats-top-players-betting"
   ],
   [
-   "ESPN - momios NHL (DraftKings)",
-   "https://www.espn.com/nhl/odds"
+   "ESPN - tabla NHL",
+   "https://www.espn.com/nhl/standings/_/view"
   ],
   [
-   "Fox Sports - tabla NHL",
-   "https://www.foxsports.com/nhl/standings?type=division"
+   "SportsLine - totales Premier (bet365)",
+   "https://www.sportsline.com/epl/odds/over-under/"
   ],
   [
-   "cbnc - resultados NHL del domingo",
-   "https://cbnc.com/monday-morning-nhl-recap-december-7-2026/"
+   "Football Web Pages - Premier League",
+   "https://www.footballwebpages.co.uk/premier-league/20261212"
   ],
   [
-   "FC Bayern - tabla Champions",
-   "https://fcbayern.com/en/matches/profis/champions-league/2026-2027/fc-bayern-muenchen-sk-slavia-prag-08-12-2026/standings"
+   "VAVEL - tabla Premier League",
+   "https://www.vavel.com/en-us/data/premier-league/standings/"
   ],
   [
-   "UEFA - calendario fase de liga",
-   "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+   "SportsLine - totales Serie A (bet365)",
+   "https://www.sportsline.com/serie-a/odds/over-under/"
   ],
   [
-   "The Football Faithful - Viking vs Feyenoord",
-   "https://thefootballfaithful.com/viking-vs-feyenoord-prediction-odds-08-12-2026/"
+   "Football Web Pages - Serie A",
+   "https://www.footballwebpages.co.uk/italian-serie-a/20261212"
   ],
   [
-   "The Football Faithful - AEK vs Galatasaray",
-   "https://thefootballfaithful.com/aek-athens-vs-galatasaray-prediction-odds-08-12-2026/"
-  ],
-  [
-   "Forza - Roma vs Sporting",
-   "https://forzafootball.com/it/gioca/pronostici/roma-vs-sporting-pronostico-quote-champions-league-6-giornata"
-  ],
-  [
-   "Forza - Aston Villa vs PSG",
-   "https://forzafootball.com/gb/play/betting-tips/aston-villa-vs-psg-champions-league-predictions-odds"
-  ],
-  [
-   "Forza - Barcelona vs Man City",
-   "https://forzafootball.com/gb/play/betting-tips/barcelona-vs-manchester-city-champions-league-predictions-odds"
-  ],
-  [
-   "Forza - Man United vs Leipzig",
-   "https://forzafootball.com/gb/play/betting-tips/manchester-united-vs-rb-leipzig-champions-league-predictions-odds"
-  ],
-  [
-   "Forza - Napoli vs Brugge",
-   "https://forzafootball.com/it/gioca/pronostici/napoli-vs-club-brugge-pronostico-quote-champions-league-6-giornata"
-  ],
-  [
-   "Forza - Betis vs Como",
-   "https://forzafootball.com/it/gioca/pronostici/betis-vs-como-pronostico-quote-champions-league-6-giornata"
-  ],
-  [
-   "Forza - Arsenal vs Real Madrid",
-   "https://forzafootball.com/sv/spela/speltips/arsenal-vs-real-madrid-champions-league-speltips-odds"
-  ],
-  [
-   "Forza - Dortmund vs Inter",
-   "https://forzafootball.com/it/gioca/pronostici/dortmund-vs-inter-pronostico-quote-champions-league-6-giornata"
-  ],
-  [
-   "Forza - Liverpool vs Porto",
-   "https://forzafootball.com/gb/play/betting-tips/liverpool-vs-porto-champions-league-predictions-odds"
+   "VAVEL - tabla Serie A",
+   "https://www.vavel.com/en-us/data/serie-a-calcio/standings/"
   ]
  ],
  "reglas": {
@@ -132,141 +104,92 @@ window.PICKS = {
    "real": 43.5
   }
  },
- "partidos_analizados": 34,
- "candidatos": 36,
+ "partidos_analizados": 46,
+ "candidatos": 61,
  "descartados": [
-  "Pascal Siakam Over 22.5 (15)",
-  "Brandon Miller Over 4.5 (9)",
-  "Jakob Poeltl Over 19.5 (45)",
-  "Matas Buzelis Over 19.5 (31)"
+  "Shai Gilgeous-Alexander Under 30.5 (17)",
+  "James Harden Over 2.5 (41)",
+  "Amen Thompson Over 3.5 (24)"
  ],
  "picks": [],
  "escalera": [
   {
    "grupo": "NBA",
-   "jugador": "Brandon Miller",
-   "equipo": "Hornets",
-   "partido": "Hornets @ Raptors",
-   "fecha": "2026-12-08T00:30:00Z",
-   "mercado": "Rebotes",
-   "linea": 4.5,
+   "jugador": "James Harden",
+   "equipo": "Cavaliers",
+   "partido": "Cavaliers @ Heat",
+   "fecha": "2026-12-11T00:30:00Z",
+   "mercado": "Triples",
+   "linea": 2.5,
    "lado": "Over",
-   "momio": 132,
+   "momio": -104,
    "casa": "FanDuel",
-   "prob_principal": 43.3,
-   "promedio": 3.1,
+   "prob_principal": 52.5,
+   "promedio": 3.3,
+   "pasos": [
+    {
+     "linea": 0.5,
+     "pick": "James Harden Over 0.5",
+     "prob": 69.6,
+     "aciertos": 10,
+     "partidos": 10,
+     "momio_minimo": -200
+    }
+   ]
+  },
+  {
+   "grupo": "NBA",
+   "jugador": "Shai Gilgeous-Alexander",
+   "equipo": "Thunder",
+   "partido": "Thunder @ Suns",
+   "fecha": "2026-12-11T02:00:00Z",
+   "mercado": "Puntos",
+   "linea": 30.5,
+   "lado": "Under",
+   "momio": -105,
+   "casa": "theScore Bet",
+   "prob_principal": 45.6,
+   "promedio": 33.9,
+   "pasos": [
+    {
+     "linea": 38.5,
+     "pick": "Shai Gilgeous-Alexander Under 38.5",
+     "prob": 68.3,
+     "aciertos": 8,
+     "partidos": 10,
+     "momio_minimo": -188
+    }
+   ]
+  },
+  {
+   "grupo": "NBA",
+   "jugador": "Amen Thompson",
+   "equipo": "Rockets",
+   "partido": "Rockets @ Clippers",
+   "fecha": "2026-12-11T03:30:00Z",
+   "mercado": "Asistencias",
+   "linea": 3.5,
+   "lado": "Over",
+   "momio": 120,
+   "casa": "DraftKings",
+   "prob_principal": 48.2,
+   "promedio": 3.4,
    "pasos": [
     {
      "linea": 1.5,
-     "pick": "Brandon Miller Over 1.5",
-     "prob": 69.2,
-     "aciertos": 9,
+     "pick": "Amen Thompson Over 1.5",
+     "prob": 65.4,
+     "aciertos": 8,
      "partidos": 10,
-     "momio_minimo": -196
+     "momio_minimo": -166
     },
     {
      "linea": 0.5,
-     "pick": "Brandon Miller Over 0.5",
-     "prob": 72.6,
-     "aciertos": 10,
-     "partidos": 10,
-     "momio_minimo": -229
-    }
-   ]
-  },
-  {
-   "grupo": "NBA",
-   "jugador": "Matas Buzelis",
-   "equipo": "Bulls",
-   "partido": "Nets @ Bulls",
-   "fecha": "2026-12-08T01:00:00Z",
-   "mercado": "Puntos",
-   "linea": 19.5,
-   "lado": "Over",
-   "momio": 105,
-   "casa": "Fanatics",
-   "prob_principal": 50.9,
-   "promedio": 19.9,
-   "pasos": [
-    {
-     "linea": 13.5,
-     "pick": "Matas Buzelis Over 13.5",
-     "prob": 68.6,
+     "pick": "Amen Thompson Over 0.5",
+     "prob": 70.4,
      "aciertos": 9,
      "partidos": 10,
-     "momio_minimo": -191
-    },
-    {
-     "linea": 11.5,
-     "pick": "Matas Buzelis Over 11.5",
-     "prob": 70.9,
-     "aciertos": 9,
-     "partidos": 10,
-     "momio_minimo": -212
-    }
-   ]
-  },
-  {
-   "grupo": "NBA",
-   "jugador": "Jakob Poeltl",
-   "equipo": "Raptors",
-   "partido": "Hornets @ Raptors",
-   "fecha": "2026-12-08T00:30:00Z",
-   "mercado": "Pts + Reb + Ast",
-   "linea": 19.5,
-   "lado": "Over",
-   "momio": 105,
-   "casa": "Novig",
-   "prob_principal": 54.4,
-   "promedio": 21.2,
-   "pasos": [
-    {
-     "linea": 13.5,
-     "pick": "Jakob Poeltl Over 13.5",
-     "prob": 67.5,
-     "aciertos": 9,
-     "partidos": 10,
-     "momio_minimo": -182
-    },
-    {
-     "linea": 10.5,
-     "pick": "Jakob Poeltl Over 10.5",
-     "prob": 70.5,
-     "aciertos": 9,
-     "partidos": 10,
-     "momio_minimo": -207
-    },
-    {
-     "linea": 7.5,
-     "pick": "Jakob Poeltl Over 7.5",
-     "prob": 72.4,
-     "aciertos": 10,
-     "partidos": 10,
-     "momio_minimo": -227
-    }
-   ]
-  },
-  {
-   "grupo": "NBA",
-   "jugador": "Pascal Siakam",
-   "equipo": "Pacers",
-   "partido": "Heat @ Pacers",
-   "fecha": "2026-12-08T00:00:00Z",
-   "mercado": "Puntos",
-   "linea": 22.5,
-   "lado": "Over",
-   "momio": -110,
-   "casa": "FanDuel",
-   "prob_principal": 50.0,
-   "promedio": 22.7,
-   "pasos": [
-    {
-     "linea": 14.5,
-     "pick": "Pascal Siakam Over 14.5",
-     "prob": 67.3,
-     "aciertos": 8,
-     "partidos": 10,
-     "momio_minimo": -180
+     "momio_minimo": -206
     }
    ]
   }
@@ -279,7 +202,7 @@ window.PICKS = {
  "grupos": {
   "NFL": {
    "picks": 0,
-   "partidos": 16,
+   "partidos": 15,
    "ligas": [
     "NFL"
    ]
@@ -293,9 +216,10 @@ window.PICKS = {
   },
   "Futbol": {
    "picks": 0,
-   "partidos": 11,
+   "partidos": 17,
    "ligas": [
-    "Champions League"
+    "Premier League",
+    "Serie A"
    ]
   },
   "MLB": {
@@ -305,7 +229,7 @@ window.PICKS = {
   },
   "NHL": {
    "picks": 0,
-   "partidos": 4,
+   "partidos": 11,
    "ligas": [
     "NHL"
    ]
