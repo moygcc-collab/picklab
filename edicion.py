@@ -1,6 +1,6 @@
 # ============================================
 # EDICION DE PICKLAB
-# Edicion: jueves 10 de diciembre de 2026 (NFL semana 14, props NBA y NHL de hoy, Premier y Serie A)
+# Edicion: lunes 14 de diciembre de 2026 (MNF Steelers @ Jaguars, 2 props NBA de hoy, Juventus-Monza)
 #
 # Aqui van los datos que se juntan a mano (estadisticas, contexto y, si la API
 # no los trae, momios). La decision de cada pick la toma motor.py.
@@ -17,8 +17,8 @@ import motor
 import api_picks
 import historial
 
-EDICION = "jueves 10 de diciembre"
-FECHA_EDICION = "2026-12-10"  # para el historial (AAAA-MM-DD)
+EDICION = "lunes 14 de diciembre"
+FECHA_EDICION = "2026-12-14"  # para el historial (AAAA-MM-DD)
 
 sin_comision = motor.sin_comision
 
@@ -30,29 +30,26 @@ def texto_linea(punto):
 
 # ---------- NBA: props de esta noche ----------
 
-# Jueves 10 dic: no encontramos props con momio de los dos lados (solo un lado), asi que el motor usa la
-# probabilidad con comision (mas conservador). Fuera: Booker (faltan minutos de 2 partidos), Flagg (ESPN y FanDuel
-# no cuadran) y Siakam (la fuente no dice la casa). Valores: ultimos 10 de ESPN game logs (del mas viejo al mas nuevo).
-# Ninguno juega segunda noche seguida (ninguno jugo el 9 dic).
-P_OKC_PHX = ("okc_phx", "Thunder @ Suns", "2026-12-11T02:00:00Z")
-P_CLE_MIA = ("cle_mia", "Cavaliers @ Heat", "2026-12-11T00:30:00Z")
-P_HOU_LAC = ("hou_lac", "Rockets @ Clippers", "2026-12-11T03:30:00Z")
-SGA_PTS = [40, 37, 34, 40, 38, 32, 31, 31, 33, 23]
-SGA_MIN = [39, 30, 36, 37, 38, 37, 35, 36, 36, 38]
-HARDEN_TRI = [5, 2, 2, 3, 7, 3, 1, 2, 4, 4]
-HARDEN_MIN = [33, 35, 34, 36, 40, 37, 36, 34, 32, 35]
-AMEN_AST = [3, 7, 3, 0, 5, 4, 5, 2, 1, 4]
-AMEN_MIN = [41, 29, 31, 26, 28, 36, 26, 39, 36, 31]
+# Lunes 14 dic: solo encontramos props con un lado del momio (FanDuel, via FantasyTeamAdvice), asi que el motor usa la
+# probabilidad con comision (mas conservador). Fuera: Jalen Suggs (no hay game log 2026-27 verificable) y los props de
+# Dimers (precio de Kalshi, no es casa de apuestas). Valores: ultimos 10 (del mas viejo al mas nuevo).
+# Coward: ESPN + FantasyTeamAdvice coinciden en 9 partidos; el del 12 dic (vs MIL) solo esta en FantasyTeamAdvice.
+# Wolf: game log de ESPN (ultimo partido 11 dic). Coward no jugo el 13 dic (no es segunda noche seguida).
+P_GSW_MEM = ("gsw_mem", "Warriors @ Grizzlies", "2026-12-15T01:00:00Z")
+P_BKN_DET = ("bkn_det", "Nets @ Pistons", "2026-12-15T00:00:00Z")
+COWARD_AST = [2, 3, 1, 3, 4, 4, 3, 2, 4, 7]
+COWARD_MIN = [30, 30, 26, 28, 31, 29, 32, 28, 34, 30]
+WOLF_TRI = [1, 4, 3, 1, 1, 1, 1, 2, 6, 6]
+WOLF_MIN = [23, 26, 25, 19, 24, 22, 25, 27, 26, 33]
 PROPS_NBA = [
-    ["Shai Gilgeous-Alexander", "Thunder", P_OKC_PHX, "Puntos", 30.5, None, -105, "theScore Bet", "Covers", SGA_PTS],
-    ["James Harden", "Cavaliers", P_CLE_MIA, "Triples", 2.5, -104, None, "FanDuel", "FanDuel Research", HARDEN_TRI],
-    ["Amen Thompson", "Rockets", P_HOU_LAC, "Asistencias", 3.5, 120, None, "DraftKings", "Dimers", AMEN_AST],
+    ["Cedric Coward", "Grizzlies", P_GSW_MEM, "Asistencias", 3.5, -125, None, "FanDuel", "FantasyTeamAdvice", COWARD_AST],
+    ["Danny Wolf", "Nets", P_BKN_DET, "Triples", 1.5, -114, None, "FanDuel", "FantasyTeamAdvice", WOLF_TRI],
 ]
 
 
 # ---------- NFL: props de jugadores ----------
 # Mismo formato. Valores: todos los partidos que jugo en 2026 (NFL.com game logs), del mas viejo al mas nuevo.
-# Jueves 10 dic: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
+# Lunes 14 dic: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
 PROPS_NFL = [
 ]
 
@@ -60,7 +57,7 @@ PROPS_NFL = [
 # MINUTOS: minutos de cada uno de sus ultimos partidos, en el mismo orden que sus valores.
 # PROYECCION: ajustes verificados para hoy: {"Jugador": {"min": 37, "factor": 1.05, "texto": "..."}}
 MINUTOS = {
-    "Shai Gilgeous-Alexander": SGA_MIN, "James Harden": HARDEN_MIN, "Amen Thompson": AMEN_MIN,
+    "Cedric Coward": COWARD_MIN, "Danny Wolf": WOLF_MIN,
 }
 PROYECCION = {
 }
@@ -72,9 +69,10 @@ DRAFTEA = [
 ]
 
 
-# ---------- NFL: semana 14 (jueves 10 a lunes 14 dic) ----------
+# ---------- NFL: Monday Night Football (semana 14) ----------
 # Equipo: (partidos jugados, puntos a favor, puntos en contra)
-# Tabla de ESPN UK (antes del domingo 6 dic) + marcadores del domingo (CBS, ESPN, NFL.com) + MNF: Seahawks 36 - 10 Cowboys (ESPN, Fox Sports).
+# Tabla de ESPN UK + marcadores de la semana 13. Steelers y Jaguars no han jugado desde entonces (12 partidos cada uno),
+# asi que sus numeros siguen al dia para el MNF. Los demas equipos no se actualizaron (no hay partido suyo en esta edicion).
 NFL_EQUIPOS = {
     "BUF": ("Bills", 12, 350, 244), "MIA": ("Dolphins", 12, 179, 314), "NE": ("Patriots", 12, 282, 276),
     "NYJ": ("Jets", 12, 244, 290), "CLE": ("Browns", 12, 228, 246), "PIT": ("Steelers", 12, 254, 216),
@@ -90,24 +88,11 @@ NFL_EQUIPOS = {
 }
 
 # visitante, local, spread del local, momio visitante, momio local, total, over, under, hora UTC, neutral, casa
-# Consenso de VegasInsider (9 dic, 6:07 pm ET), spread y total con momio de los dos lados.
-CASA_NFL = "Consenso VegasInsider"
+# Lunes 14 dic: FanDuel (SI, 9 dic): Jaguars -6.5 (-110) / Steelers +6.5 (-110); total 40.5 (over -105, under -115).
+# Semana 15 (17-21 dic): no encontramos spread ni total con momio de los dos lados (solo lineas sin precio), no entra.
+CASA_NFL = "FanDuel"
 NFL_PARTIDOS = [
-    ("MIN", "NE", 4.5, -115, -104, 39.5, -115, -104, "2026-12-11T01:15:00Z", False),
-    ("ATL", "CLE", -3, 101, -121, 35.5, -113, -106, "2026-12-13T18:00:00Z", False),
-    ("CHI", "MIA", 15.5, -110, -109, 40.5, -113, -106, "2026-12-13T18:00:00Z", False),
-    ("HOU", "WSH", 3, -110, -109, 44.5, -113, -106, "2026-12-13T18:00:00Z", False),
-    ("IND", "PHI", -2.5, -112, -107, 41.5, -115, -105, "2026-12-13T18:00:00Z", False),
-    ("NO", "CAR", -5.5, -111, -108, 45.5, -113, -106, "2026-12-13T18:00:00Z", False),
-    ("TB", "BAL", -2.5, -111, -108, 43.5, -107, -112, "2026-12-13T18:00:00Z", False),
-    ("TEN", "DET", -9.5, -108, -111, 54.5, -111, -108, "2026-12-13T18:00:00Z", False),
-    ("KC", "CIN", 2.5, -120, 100, 46.5, -117, -102, "2026-12-13T18:00:00Z", False),
-    ("DEN", "NYJ", 3, -102, -117, 42.5, -116, -103, "2026-12-13T18:00:00Z", False),
-    ("LAC", "LV", -3, -117, -102, 43.5, -104, -115, "2026-12-13T21:05:00Z", False),
-    ("NYG", "SEA", -7.5, -116, -104, 40.5, -105, -115, "2026-12-13T21:25:00Z", False),
-    ("LAR", "SF", -5.5, -106, -114, 46.5, -115, -104, "2026-12-13T21:25:00Z", False),
-    ("BUF", "GB", 2.5, -114, -105, 49.5, -114, -106, "2026-12-14T01:20:00Z", False),
-    ("PIT", "JAX", -6.5, -107, -112, 38.5, -109, -110, "2026-12-15T01:15:00Z", False),
+    ("PIT", "JAX", -6.5, -110, -110, 40.5, -105, -115, "2026-12-15T01:15:00Z", False),
 ]
 
 
@@ -128,28 +113,18 @@ NHL_EQUIPOS = {
 }
 
 # visitante, local, linea, over, under, hora UTC
-# Jueves 10 dic: totales de DraftKings (SportsbookReview). Ningun equipo jugo el 9 dic (no hay segunda noche seguida).
+# Lunes 14 dic: solo encontramos la linea (FantasyData) sin momio de cada lado ni casa, asi que no entra ningun total NHL.
 CASA_NHL = "DraftKings"
 NHL_PARTIDOS = [
-    ("PIT", "FLA", 6.5, -110, -110, "2026-12-11T00:00:00Z"),
-    ("CGY", "NYI", 6.5, 114, -135, "2026-12-11T00:00:00Z"),
-    ("VGK", "OTT", 5.5, -125, 105, "2026-12-11T00:00:00Z"),
-    ("EDM", "BUF", 6.5, -102, -118, "2026-12-11T00:00:00Z"),
-    ("BOS", "TB", 5.5, -125, 105, "2026-12-11T00:00:00Z"),
-    ("MIN", "CBJ", 5.5, -125, 105, "2026-12-11T00:00:00Z"),
-    ("CHI", "WPG", 6.5, 114, -135, "2026-12-11T00:00:00Z"),
-    ("ANA", "MTL", 6.5, -135, 114, "2026-12-11T00:00:00Z"),
-    ("STL", "UTA", 6.5, -102, -118, "2026-12-11T02:00:00Z"),
-    ("NSH", "VAN", 6.5, -108, -112, "2026-12-11T02:00:00Z"),
-    ("WSH", "SEA", 6.5, -122, 102, "2026-12-11T02:30:00Z"),
 ]
 
 
 # ---------- Futbol: totales ----------
 # Formato: (partidos, goles a favor, goles en contra); partidos: (local, visitante, linea, over, under, hora UTC, casa)
-# Premier y Serie A: momios de bet365 (SportsLine), tablas de footballwebpages + VAVEL (coinciden).
-# Fuera: Hull-Tottenham (sin casa con nombre), Udinese-Frosinone y Atalanta-Genoa (no se confirmo quien es local),
-# LaLiga (solo "mejor precio" sin casa: infla la ventaja) y Bundesliga (lineas 3.5 raras, sin casa con nombre).
+# Lunes 14 dic: Juventus-Monza (Serie A, jornada 15). La tabla de Serie A es antes de la jornada 15 (14 partidos):
+# Juventus y Monza todavia no juegan la suya. Momio: bet365 de SportsLine (10 dic), el unico con los dos lados de la misma casa;
+# el 14 dic SportsLine mostraba over -143 (Caesars) y under +122 (FanDuel), casas distintas.
+# Carabao (miercoles 16): Liverpool-Bournemouth y Palace-Sunderland no entran (momios sin casa con nombre).
 EPL_EQUIPOS = {
     "Arsenal": (14, 21, 11), "Man City": (14, 27, 17), "Liverpool": (14, 21, 15), "Brighton": (14, 26, 10),
     "Leeds": (14, 19, 12), "Brentford": (14, 26, 13), "Chelsea": (14, 27, 24), "Bournemouth": (14, 20, 17),
@@ -157,17 +132,7 @@ EPL_EQUIPOS = {
     "Everton": (14, 16, 19), "Coventry": (14, 16, 27), "Nottm Forest": (14, 13, 18), "Fulham": (14, 15, 18),
     "Ipswich": (14, 18, 28), "Sunderland": (14, 10, 21), "Man United": (14, 18, 30), "Crystal Palace": (14, 18, 35),
 }
-EPL_PARTIDOS = [
-    ("Fulham", "Brentford", 2.5, -138, 110, "2026-12-12T15:00:00Z", "bet365"),
-    ("Ipswich", "Newcastle", 2.5, -150, 120, "2026-12-12T15:00:00Z", "bet365"),
-    ("Liverpool", "Leeds", 2.5, -138, 110, "2026-12-12T15:00:00Z", "bet365"),
-    ("Man City", "Chelsea", 2.5, -225, 175, "2026-12-12T17:30:00Z", "bet365"),
-    ("Arsenal", "Bournemouth", 2.5, -125, 100, "2026-12-13T14:00:00Z", "bet365"),
-    ("Brighton", "Everton", 2.5, -138, 110, "2026-12-13T14:00:00Z", "bet365"),
-    ("Sunderland", "Nottm Forest", 2.5, 138, -175, "2026-12-13T14:00:00Z", "bet365"),
-    ("Coventry", "Aston Villa", 2.5, -163, 130, "2026-12-13T16:30:00Z", "bet365"),
-    ("Crystal Palace", "Man United", 2.5, -188, 150, "2026-12-13T19:00:00Z", "bet365"),
-]
+EPL_PARTIDOS = []
 SERIEA_EQUIPOS = {
     "Lazio": (14, 32, 12), "Roma": (14, 40, 12), "AC Milan": (14, 30, 14), "Inter": (14, 40, 21), "Como": (14, 23, 12),
     "Juventus": (14, 23, 15), "Frosinone": (14, 32, 24), "Bologna": (14, 18, 15), "Napoli": (14, 19, 15),
@@ -176,13 +141,6 @@ SERIEA_EQUIPOS = {
     "Sassuolo": (14, 17, 33), "Udinese": (14, 14, 30), "Parma": (14, 10, 26),
 }
 SERIEA_PARTIDOS = [
-    ("Cagliari", "Venezia", 2.5, 100, -125, "2026-12-12T14:00:00Z", "bet365"),
-    ("Lecce", "Sassuolo", 2.5, -125, 100, "2026-12-12T17:00:00Z", "bet365"),
-    ("Como", "Bologna", 2.5, -125, 100, "2026-12-12T19:45:00Z", "bet365"),
-    ("Lazio", "Roma", 2.5, -163, 130, "2026-12-13T11:30:00Z", "bet365"),
-    ("Inter", "Torino", 2.5, -250, 200, "2026-12-13T14:00:00Z", "bet365"),
-    ("Parma", "Fiorentina", 2.5, -138, 110, "2026-12-13T17:00:00Z", "bet365"),
-    ("Napoli", "AC Milan", 2.5, -125, 100, "2026-12-13T19:45:00Z", "bet365"),
     ("Juventus", "Monza", 2.5, -138, 110, "2026-12-14T19:45:00Z", "bet365"),
 ]
 LALIGA_EQUIPOS = {}
@@ -198,27 +156,13 @@ UCL_PARTIDOS = []
 BR = "https://www.basketball-reference.com/boxscores/"
 CBS = "https://www.cbssports.com/nfl/gametracker/boxscore/"
 ULTIMO_DUELO = {
-    "nfl_LAR_SF": {"fecha": "2026-09-10", "liga": "NFL 2026", "marcador": [["Rams", 7], ["49ers", 27]],
-                   "detalle": "Semana 1 en Melbourne", "fuente": "https://www.espn.com/nfl/recap/_/gameId/401872657"},
-    "nhl_EDM_BUF": {"fecha": "2026-12-01", "liga": "NHL 2026-27", "marcador": [["Oilers", 3], ["Sabres", 2]],
-                    "detalle": "Oilers ganaron en shootout",
-                    "fuente": "https://fantasydata.com/nhl/boxscore/25897-buffalo-sabres-vs-edmonton-oilers-dec-1-2026"},
-    "nhl_CHI_WPG": {"fecha": "2026-11-30", "liga": "NHL 2026-27", "marcador": [["Blackhawks", 3], ["Jets", 2]],
-                    "fuente": "https://www.castanet.net/news/Hockey/639602/Surging-Blackhawks-ground-Jets-3-2-for-sixth-straight-win"},
-    "nhl_STL_UTA": {"fecha": "2026-11-12", "liga": "NHL 2026-27", "marcador": [["Blues", 1], ["Mammoth", 0]],
-                    "detalle": "En Utah, Blues ganaron en shootout",
-                    "fuente": "https://www.deseret.com/sports/2026/11/13/utah-mammoth-lose-1-0-to-st-louis-blues-in-shootout/"},
-    "nhl_VGK_OTT": {"fecha": "2026-10-27", "liga": "NHL 2026-27", "marcador": [["Senators", 1], ["Golden Knights", 4]],
-                    "detalle": "En Las Vegas",
-                    "fuente": "https://www.fox5vegas.com/2026/10/28/raphael-lavoie-scores-his-1st-nhl-goal-golden-knights-beat-senators-4-1/"},
-    "nhl_PIT_FLA": {"fecha": "2026-10-22", "liga": "NHL 2026-27", "marcador": [["Penguins", 4], ["Panthers", 0]],
-                    "fuente": "https://thehockeynews.com/nhl/pittsburgh-penguins/game-day/takeaways-penguins-deliver-near-perfect-60-minute-effort-in-4-0-win-over-panthers-to-snap-four-game-losing-streak"},
-    "nhl_MIN_CBJ": {"fecha": "2026-10-18", "liga": "NHL 2026-27", "marcador": [["Wild", 2], ["Blue Jackets", 1]],
-                    "fuente": "https://www.ksl.com/article/51637929/kaprizov-wallstedt-carry-the-wild-past-the-blue-jackets-2-1"},
+    "seriea_Juventus_Monza": {"fecha": "2025-04-27", "liga": "Serie A 2024-25", "marcador": [["Monza", 0], ["Juventus", 2]],
+                              "detalle": "En Turin (Squawka y Gainblers coinciden)",
+                              "fuente": "https://www.squawka.com/en/news/previews/juventus-vs-monza-predictions-betting-tips-14-12-26/"},
 }
 
 # Ultimo partido de cada jugador contra el rival de hoy: pts, reb, ast, tri (triples metidos), min (minutos)
-# Jueves 10 dic: solo encontramos una fuente por jugador (game log de ESPN), asi que no se ponen.
+# Lunes 14 dic: sin enfrentamiento previo verificado con 2 fuentes para Coward y Wolf.
 ULTIMO_DUELO_JUGADOR = {
 }
 
@@ -291,8 +235,6 @@ CONTEXTO_JUGADOR = {
 
 # Por partido (clave "evento" o, para la API, el texto "Visitante @ Local")
 CONTEXTO_EVENTO = {
-    "nfl_MIN_NE": [ajuste("Vikings", 0.02, "Drake Maye (QB de NE) fuera por perone fracturado; abre Tommy DeVito (NFL.com, CBS)"),
-                   ajuste("Under", 0.01, "Patriots sin su QB titular: menos puntos esperados")],
 }
 
 # Estadisticas por liga para el modelo de los picks de la API (pj, a favor, en contra).
@@ -667,36 +609,29 @@ def main():
               ", ".join(str(p["linea"]) + " " + str(p["prob"]) + "% (" + str(p["aciertos"]) + "/" + str(p["partidos"]) + ", min " + str(p["momio_minimo"]) + ")" for p in e["pasos"]))
 
 
-NOTA = ("Edicion del " + EDICION + " (a mano, sin la API): NFL semana 14 completa de jueves a lunes (spread y total con "
-        "consenso de VegasInsider del 9 dic), 3 props NBA de hoy (solo un lado del momio), 11 totales NHL de hoy (DraftKings), "
-        "9 partidos de Premier y 8 de Serie A del fin de semana (bet365). Drake Maye (NE) esta fuera para el TNF. "
-        "LaLiga y Bundesliga no entraron: no encontramos momios de una casa con nombre. "
+NOTA = ("Edicion del " + EDICION + " (a mano, sin la API): Monday Night Football Steelers @ Jaguars (spread y total de "
+        "FanDuel), 2 props NBA de hoy (Coward asistencias y Wolf triples, solo un lado del momio en FanDuel) y Juventus-Monza "
+        "(Serie A, bet365). Steelers juegan con Mason Rudolph de QB. No entraron: totales NHL de hoy y lineas NFL de la semana 15 "
+        "(no encontramos momio de los dos lados), cuartos de la Carabao del miercoles (momios sin casa con nombre). "
         "Los momios cambian: revisa tu casa antes de apostar. "
         "Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.")
 
 FUENTES = [
-    ["VegasInsider - momios NFL semana 14", "https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/"],
-    ["ESPN - Seahawks 36-10 Cowboys", "https://www.espn.com/nfl/recap?gameId=401873108"],
-    ["Fox Sports - box score Cowboys @ Seahawks", "https://www.foxsports.com/nfl/week-13-dallas-cowboys-vs-seattle-seahawks-dec-07-2026-game-boxscore-11310"],
-    ["NFL.com - reporte de lesiones semana 14", "https://www.nfl.com/news/nfl-week-14-injury-report-2026-season"],
-    ["CBS Sports - lesiones semana 14", "https://www.cbssports.com/nfl/news/nfl-week-14-injuries-update-on-jahmyr-gibbs-joe-burrow-cam-skattebo-more/"],
+    ["SI - Steelers @ Jaguars (momios FanDuel)", "https://www.si.com/betting/steelers-vs-jaguars-prediction-odds-spread-injuries-trends-for-nfl-week-14-01m9bvv8c34v"],
+    ["Pickswise - Steelers @ Jaguars", "https://www.pickswise.com/nfl/games/jacksonville-jaguars-pittsburgh-steelers-nfl-2026-12-14-2015/picks/"],
+    ["DocSports - Steelers @ Jaguars", "https://www.docsports.com/free-picks/nfl/2026/pittsburgh-steelers-vs-jacksonville-jaguars-prediction-12-14-2026-nfl-picks-best-bets-odds-week-14.html"],
     ["ESPN UK - tabla NFL", "https://www.espn.co.uk/nfl/table/_/group/league"],
-    ["49ers.com - 49ers 27-7 Rams", "https://www.49ers.com/news/49ers-open-2026-with-27-7-win-over-rams-in-melbourne-takeaways-from-larvssf"],
-    ["Covers - Thunder @ Suns props", "https://www.covers.com/sport/basketball/nba/matchup/396510/picks"],
-    ["FanDuel Research - props NBA 10 dic", "https://www.fanduel.com/research/nba-props-today-prop-bets-thursday-dec-10"],
-    ["Dimers - props NBA 10 dic", "https://www.dimers.com/nba/news/nba-player-props-12-10-2026-ac"],
-    ["ESPN - game log Shai Gilgeous-Alexander", "https://africa.espn.com/nba/player/gamelog/_/id/4278073/shai-gilgeous-alexander"],
-    ["ESPN - game log James Harden", "https://www.espn.com/nba/player/gamelog/_/id/3992"],
-    ["ESPN - game log Amen Thompson", "https://www.espn.com/nba/player/gamelog/_/id/4684740"],
-    ["SportsbookReview - totales NHL (DraftKings)", "https://www.sportsbookreview.com/betting-odds/nhl-hockey/totals/full-game"],
-    ["ESPN - previa NHL 10 dic", "https://www.espn.com/nhl/story/_/id/50733011/nhl-2026-27-tonight-games-schedule-matchups-stats-top-players-betting"],
-    ["ESPN - tabla NHL", "https://www.espn.com/nhl/standings/_/view"],
-    ["SportsLine - totales Premier (bet365)", "https://www.sportsline.com/epl/odds/over-under/"],
-    ["Football Web Pages - Premier League", "https://www.footballwebpages.co.uk/premier-league/20261212"],
-    ["VAVEL - tabla Premier League", "https://www.vavel.com/en-us/data/premier-league/standings/"],
+    ["FantasyTeamAdvice - props FanDuel 14 dic", "https://fantasyteamadvice.com/nba/best-fanduel-player-props"],
+    ["Dimers - props NBA 14 dic", "https://www.dimers.com/nba/news/nba-player-props-12-14-2026-ac"],
+    ["ESPN - game log Cedric Coward", "https://www.espn.com/nba/player/gamelog/_/id/4903027"],
+    ["FantasyTeamAdvice - game log Cedric Coward", "https://fantasyteamadvice.com/nba/players/151/cedric-coward/game-log"],
+    ["ESPN - game log Danny Wolf", "https://africa.espn.com/nba/player/gamelog/_/id/5107173/danny-wolf"],
+    ["FantasyData - lineas NHL 14 dic", "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-14"],
+    ["SportsLine - Juventus vs Monza", "https://www.sportsline.com/serie-a/game-forecast/SERI_20261214_MON@JUV/"],
     ["SportsLine - totales Serie A (bet365)", "https://www.sportsline.com/serie-a/odds/over-under/"],
+    ["Squawka - Juventus vs Monza", "https://www.squawka.com/en/news/previews/juventus-vs-monza-predictions-betting-tips-14-12-26/"],
     ["Football Web Pages - Serie A", "https://www.footballwebpages.co.uk/italian-serie-a/20261212"],
-    ["VAVEL - tabla Serie A", "https://www.vavel.com/en-us/data/serie-a-calcio/standings/"],
+    ["Football Web Pages - Carabao Cup 16 dic", "https://www.footballwebpages.co.uk/efl-cup/20261216"],
 ]
 
 if __name__ == "__main__":

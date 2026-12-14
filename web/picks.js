@@ -1,97 +1,69 @@
 window.PICKS = {
- "actualizado": "2026-12-10 09:49",
+ "actualizado": "2026-12-14 06:44",
  "prueba": false,
  "manual": true,
  "api": false,
- "nota": "Edicion del jueves 10 de diciembre (a mano, sin la API): NFL semana 14 completa de jueves a lunes (spread y total con consenso de VegasInsider del 9 dic), 3 props NBA de hoy (solo un lado del momio), 11 totales NHL de hoy (DraftKings), 9 partidos de Premier y 8 de Serie A del fin de semana (bet365). Drake Maye (NE) esta fuera para el TNF. LaLiga y Bundesliga no entraron: no encontramos momios de una casa con nombre. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
+ "nota": "Edicion del lunes 14 de diciembre (a mano, sin la API): Monday Night Football Steelers @ Jaguars (spread y total de FanDuel), 2 props NBA de hoy (Coward asistencias y Wolf triples, solo un lado del momio en FanDuel) y Juventus-Monza (Serie A, bet365). Steelers juegan con Mason Rudolph de QB. No entraron: totales NHL de hoy y lineas NFL de la semana 15 (no encontramos momio de los dos lados), cuartos de la Carabao del miercoles (momios sin casa con nombre). Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
  "fuentes": [
   [
-   "VegasInsider - momios NFL semana 14",
-   "https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/"
+   "SI - Steelers @ Jaguars (momios FanDuel)",
+   "https://www.si.com/betting/steelers-vs-jaguars-prediction-odds-spread-injuries-trends-for-nfl-week-14-01m9bvv8c34v"
   ],
   [
-   "ESPN - Seahawks 36-10 Cowboys",
-   "https://www.espn.com/nfl/recap?gameId=401873108"
+   "Pickswise - Steelers @ Jaguars",
+   "https://www.pickswise.com/nfl/games/jacksonville-jaguars-pittsburgh-steelers-nfl-2026-12-14-2015/picks/"
   ],
   [
-   "Fox Sports - box score Cowboys @ Seahawks",
-   "https://www.foxsports.com/nfl/week-13-dallas-cowboys-vs-seattle-seahawks-dec-07-2026-game-boxscore-11310"
-  ],
-  [
-   "NFL.com - reporte de lesiones semana 14",
-   "https://www.nfl.com/news/nfl-week-14-injury-report-2026-season"
-  ],
-  [
-   "CBS Sports - lesiones semana 14",
-   "https://www.cbssports.com/nfl/news/nfl-week-14-injuries-update-on-jahmyr-gibbs-joe-burrow-cam-skattebo-more/"
+   "DocSports - Steelers @ Jaguars",
+   "https://www.docsports.com/free-picks/nfl/2026/pittsburgh-steelers-vs-jacksonville-jaguars-prediction-12-14-2026-nfl-picks-best-bets-odds-week-14.html"
   ],
   [
    "ESPN UK - tabla NFL",
    "https://www.espn.co.uk/nfl/table/_/group/league"
   ],
   [
-   "49ers.com - 49ers 27-7 Rams",
-   "https://www.49ers.com/news/49ers-open-2026-with-27-7-win-over-rams-in-melbourne-takeaways-from-larvssf"
+   "FantasyTeamAdvice - props FanDuel 14 dic",
+   "https://fantasyteamadvice.com/nba/best-fanduel-player-props"
   ],
   [
-   "Covers - Thunder @ Suns props",
-   "https://www.covers.com/sport/basketball/nba/matchup/396510/picks"
+   "Dimers - props NBA 14 dic",
+   "https://www.dimers.com/nba/news/nba-player-props-12-14-2026-ac"
   ],
   [
-   "FanDuel Research - props NBA 10 dic",
-   "https://www.fanduel.com/research/nba-props-today-prop-bets-thursday-dec-10"
+   "ESPN - game log Cedric Coward",
+   "https://www.espn.com/nba/player/gamelog/_/id/4903027"
   ],
   [
-   "Dimers - props NBA 10 dic",
-   "https://www.dimers.com/nba/news/nba-player-props-12-10-2026-ac"
+   "FantasyTeamAdvice - game log Cedric Coward",
+   "https://fantasyteamadvice.com/nba/players/151/cedric-coward/game-log"
   ],
   [
-   "ESPN - game log Shai Gilgeous-Alexander",
-   "https://africa.espn.com/nba/player/gamelog/_/id/4278073/shai-gilgeous-alexander"
+   "ESPN - game log Danny Wolf",
+   "https://africa.espn.com/nba/player/gamelog/_/id/5107173/danny-wolf"
   ],
   [
-   "ESPN - game log James Harden",
-   "https://www.espn.com/nba/player/gamelog/_/id/3992"
+   "FantasyData - lineas NHL 14 dic",
+   "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-14"
   ],
   [
-   "ESPN - game log Amen Thompson",
-   "https://www.espn.com/nba/player/gamelog/_/id/4684740"
-  ],
-  [
-   "SportsbookReview - totales NHL (DraftKings)",
-   "https://www.sportsbookreview.com/betting-odds/nhl-hockey/totals/full-game"
-  ],
-  [
-   "ESPN - previa NHL 10 dic",
-   "https://www.espn.com/nhl/story/_/id/50733011/nhl-2026-27-tonight-games-schedule-matchups-stats-top-players-betting"
-  ],
-  [
-   "ESPN - tabla NHL",
-   "https://www.espn.com/nhl/standings/_/view"
-  ],
-  [
-   "SportsLine - totales Premier (bet365)",
-   "https://www.sportsline.com/epl/odds/over-under/"
-  ],
-  [
-   "Football Web Pages - Premier League",
-   "https://www.footballwebpages.co.uk/premier-league/20261212"
-  ],
-  [
-   "VAVEL - tabla Premier League",
-   "https://www.vavel.com/en-us/data/premier-league/standings/"
+   "SportsLine - Juventus vs Monza",
+   "https://www.sportsline.com/serie-a/game-forecast/SERI_20261214_MON@JUV/"
   ],
   [
    "SportsLine - totales Serie A (bet365)",
    "https://www.sportsline.com/serie-a/odds/over-under/"
   ],
   [
+   "Squawka - Juventus vs Monza",
+   "https://www.squawka.com/en/news/previews/juventus-vs-monza-predictions-betting-tips-14-12-26/"
+  ],
+  [
    "Football Web Pages - Serie A",
    "https://www.footballwebpages.co.uk/italian-serie-a/20261212"
   ],
   [
-   "VAVEL - tabla Serie A",
-   "https://www.vavel.com/en-us/data/serie-a-calcio/standings/"
+   "Football Web Pages - Carabao Cup 16 dic",
+   "https://www.footballwebpages.co.uk/efl-cup/20261216"
   ]
  ],
  "reglas": {
@@ -104,92 +76,43 @@ window.PICKS = {
    "real": 43.5
   }
  },
- "partidos_analizados": 46,
- "candidatos": 61,
+ "partidos_analizados": 4,
+ "candidatos": 5,
  "descartados": [
-  "Shai Gilgeous-Alexander Under 30.5 (17)",
-  "James Harden Over 2.5 (41)",
-  "Amen Thompson Over 3.5 (24)"
+  "Cedric Coward Over 3.5 (26)",
+  "Danny Wolf Over 1.5 (43)"
  ],
  "picks": [],
  "escalera": [
   {
    "grupo": "NBA",
-   "jugador": "James Harden",
-   "equipo": "Cavaliers",
-   "partido": "Cavaliers @ Heat",
-   "fecha": "2026-12-11T00:30:00Z",
-   "mercado": "Triples",
-   "linea": 2.5,
-   "lado": "Over",
-   "momio": -104,
-   "casa": "FanDuel",
-   "prob_principal": 52.5,
-   "promedio": 3.3,
-   "pasos": [
-    {
-     "linea": 0.5,
-     "pick": "James Harden Over 0.5",
-     "prob": 69.6,
-     "aciertos": 10,
-     "partidos": 10,
-     "momio_minimo": -200
-    }
-   ]
-  },
-  {
-   "grupo": "NBA",
-   "jugador": "Shai Gilgeous-Alexander",
-   "equipo": "Thunder",
-   "partido": "Thunder @ Suns",
-   "fecha": "2026-12-11T02:00:00Z",
-   "mercado": "Puntos",
-   "linea": 30.5,
-   "lado": "Under",
-   "momio": -105,
-   "casa": "theScore Bet",
-   "prob_principal": 45.6,
-   "promedio": 33.9,
-   "pasos": [
-    {
-     "linea": 38.5,
-     "pick": "Shai Gilgeous-Alexander Under 38.5",
-     "prob": 68.3,
-     "aciertos": 8,
-     "partidos": 10,
-     "momio_minimo": -188
-    }
-   ]
-  },
-  {
-   "grupo": "NBA",
-   "jugador": "Amen Thompson",
-   "equipo": "Rockets",
-   "partido": "Rockets @ Clippers",
-   "fecha": "2026-12-11T03:30:00Z",
+   "jugador": "Cedric Coward",
+   "equipo": "Grizzlies",
+   "partido": "Warriors @ Grizzlies",
+   "fecha": "2026-12-15T01:00:00Z",
    "mercado": "Asistencias",
    "linea": 3.5,
    "lado": "Over",
-   "momio": 120,
-   "casa": "DraftKings",
-   "prob_principal": 48.2,
-   "promedio": 3.4,
+   "momio": -125,
+   "casa": "FanDuel",
+   "prob_principal": 50.4,
+   "promedio": 3.3,
    "pasos": [
     {
      "linea": 1.5,
-     "pick": "Amen Thompson Over 1.5",
-     "prob": 65.4,
-     "aciertos": 8,
+     "pick": "Cedric Coward Over 1.5",
+     "prob": 68.8,
+     "aciertos": 9,
      "partidos": 10,
-     "momio_minimo": -166
+     "momio_minimo": -193
     },
     {
      "linea": 0.5,
-     "pick": "Amen Thompson Over 0.5",
-     "prob": 70.4,
-     "aciertos": 9,
+     "pick": "Cedric Coward Over 0.5",
+     "prob": 72.7,
+     "aciertos": 10,
      "partidos": 10,
-     "momio_minimo": -206
+     "momio_minimo": -230
     }
    ]
   }
@@ -202,23 +125,22 @@ window.PICKS = {
  "grupos": {
   "NFL": {
    "picks": 0,
-   "partidos": 15,
+   "partidos": 1,
    "ligas": [
     "NFL"
    ]
   },
   "NBA": {
    "picks": 0,
-   "partidos": 3,
+   "partidos": 2,
    "ligas": [
     "NBA"
    ]
   },
   "Futbol": {
    "picks": 0,
-   "partidos": 17,
+   "partidos": 1,
    "ligas": [
-    "Premier League",
     "Serie A"
    ]
   },
@@ -229,7 +151,7 @@ window.PICKS = {
   },
   "NHL": {
    "picks": 0,
-   "partidos": 11,
+   "partidos": 0,
    "ligas": [
     "NHL"
    ]
