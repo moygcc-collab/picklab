@@ -1,69 +1,85 @@
 window.PICKS = {
- "actualizado": "2026-12-14 06:44",
+ "actualizado": "2026-12-17 09:54",
  "prueba": false,
  "manual": true,
  "api": false,
- "nota": "Edicion del lunes 14 de diciembre (a mano, sin la API): Monday Night Football Steelers @ Jaguars (spread y total de FanDuel), 2 props NBA de hoy (Coward asistencias y Wolf triples, solo un lado del momio en FanDuel) y Juventus-Monza (Serie A, bet365). Steelers juegan con Mason Rudolph de QB. No entraron: totales NHL de hoy y lineas NFL de la semana 15 (no encontramos momio de los dos lados), cuartos de la Carabao del miercoles (momios sin casa con nombre). Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
+ "nota": "Edicion del jueves 17 de diciembre (a mano, sin la API): semana 15 de la NFL (16 partidos, consenso de VegasInsider), 8 totales NHL de hoy (DraftKings), Premier (9 partidos, bet365), Serie A (8) y LaLiga (9) con totales de SportsLine, que no dice la casa. Mahomes (muslo) espera jugar el lunes y Trevor Lawrence sigue en protocolo de conmocion. No entraron: props NBA (sin momio de casa o sin game log verificado), Bundesliga, Champions, Liga MX, UFC y tenis. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
  "fuentes": [
   [
-   "SI - Steelers @ Jaguars (momios FanDuel)",
-   "https://www.si.com/betting/steelers-vs-jaguars-prediction-odds-spread-injuries-trends-for-nfl-week-14-01m9bvv8c34v"
+   "VegasInsider - momios NFL semana 15",
+   "https://www.vegasinsider.com/nfl/nfl-week-15-odds-2026/"
   ],
   [
-   "Pickswise - Steelers @ Jaguars",
-   "https://www.pickswise.com/nfl/games/jacksonville-jaguars-pittsburgh-steelers-nfl-2026-12-14-2015/picks/"
+   "NFL.com - tabla 2026",
+   "https://www.nfl.com/standings/league/2026/reg"
   ],
   [
-   "DocSports - Steelers @ Jaguars",
-   "https://www.docsports.com/free-picks/nfl/2026/pittsburgh-steelers-vs-jacksonville-jaguars-prediction-12-14-2026-nfl-picks-best-bets-odds-week-14.html"
+   "NFL Records - tabla semana 14",
+   "https://nfl-records.com/standings/"
   ],
   [
-   "ESPN UK - tabla NFL",
-   "https://www.espn.co.uk/nfl/table/_/group/league"
+   "SportsbookReview - lesiones semana 15",
+   "https://www.sportsbookreview.com/picks/nfl/injury-report-injuries-betting-impact-week-15-2026/"
   ],
   [
-   "FantasyTeamAdvice - props FanDuel 14 dic",
-   "https://fantasyteamadvice.com/nba/best-fanduel-player-props"
+   "Yahoo - lesiones NFL 17 dic",
+   "https://sports.yahoo.com/nfl/articles/trevor-lawrence-jeremiyah-love-5-133000885.html"
   ],
   [
-   "Dimers - props NBA 14 dic",
-   "https://www.dimers.com/nba/news/nba-player-props-12-14-2026-ac"
+   "Predictem - Patriots @ Chiefs",
+   "https://www.predictem.com/nfl/patriots-at-chiefs-odds-nfl-pick-for-mnf-week-15/"
   ],
   [
-   "ESPN - game log Cedric Coward",
-   "https://www.espn.com/nba/player/gamelog/_/id/4903027"
+   "ESPN - Lions 19-15 Vikings (1 nov)",
+   "https://www.espn.com/nfl/game/_/gameId/401873030/vikings-lions"
   ],
   [
-   "FantasyTeamAdvice - game log Cedric Coward",
-   "https://fantasyteamadvice.com/nba/players/151/cedric-coward/game-log"
+   "ESPN - momios NHL (DraftKings)",
+   "https://www.espn.com/nhl/odds/_/isEmbedded/true"
   ],
   [
-   "ESPN - game log Danny Wolf",
-   "https://africa.espn.com/nba/player/gamelog/_/id/5107173/danny-wolf"
+   "Covers - momios NHL 17 dic",
+   "https://www.covers.com/sport/hockey/nhl/odds"
   ],
   [
-   "FantasyData - lineas NHL 14 dic",
-   "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-14"
+   "Hockey-Reference - tabla NHL",
+   "https://www.hockey-reference.com/leagues/NHL_2027_standings.html"
   ],
   [
-   "SportsLine - Juventus vs Monza",
-   "https://www.sportsline.com/serie-a/game-forecast/SERI_20261214_MON@JUV/"
+   "Covers - momios Premier (bet365)",
+   "https://www.covers.com/sport/soccer/premier-league/odds"
   ],
   [
-   "SportsLine - totales Serie A (bet365)",
-   "https://www.sportsline.com/serie-a/odds/over-under/"
+   "Football Web Pages - Premier League",
+   "https://www.footballwebpages.co.uk/premier-league"
   ],
   [
-   "Squawka - Juventus vs Monza",
-   "https://www.squawka.com/en/news/previews/juventus-vs-monza-predictions-betting-tips-14-12-26/"
+   "SNA - horarios Premier 19-21 dic",
+   "https://sportnewsafrica.com/en/news/premier-league-fixtures-weekend-schedule-and-kick-off-times-19-21-december-2026/"
   ],
   [
-   "Football Web Pages - Serie A",
-   "https://www.footballwebpages.co.uk/italian-serie-a/20261212"
+   "SportsLine - Serie A",
+   "https://www.sportsline.com/serie-a/odds/"
   ],
   [
-   "Football Web Pages - Carabao Cup 16 dic",
-   "https://www.footballwebpages.co.uk/efl-cup/20261216"
+   "Bloooog - tabla Serie A jornada 15",
+   "https://www.bloooog.it/2026/12/12/serie-a-2026-2027-15a-giornata-risultati-classifica-marcatori-tabellini-e-statistiche/"
+  ],
+  [
+   "SportsLine - LaLiga",
+   "https://www.sportsline.com/laliga/odds/?sc=o"
+  ],
+  [
+   "Sky Sports - tabla LaLiga",
+   "https://www.skysports.com/football/deportivo-la-coruna-vs-real-madrid/table/7368691643175320232"
+  ],
+  [
+   "SNA - LaLiga (tabla y partidos)",
+   "https://sportnewsafrica.com/en/fixtures/laliga/"
+  ],
+  [
+   "Dimers - props NBA 17 dic (no usados)",
+   "https://www.dimers.com/nba/news/nba-player-props-12-17-2026-ac"
   ]
  ],
  "reglas": {
@@ -76,47 +92,11 @@ window.PICKS = {
    "real": 43.5
   }
  },
- "partidos_analizados": 4,
- "candidatos": 5,
- "descartados": [
-  "Cedric Coward Over 3.5 (26)",
-  "Danny Wolf Over 1.5 (43)"
- ],
+ "partidos_analizados": 50,
+ "candidatos": 66,
+ "descartados": [],
  "picks": [],
- "escalera": [
-  {
-   "grupo": "NBA",
-   "jugador": "Cedric Coward",
-   "equipo": "Grizzlies",
-   "partido": "Warriors @ Grizzlies",
-   "fecha": "2026-12-15T01:00:00Z",
-   "mercado": "Asistencias",
-   "linea": 3.5,
-   "lado": "Over",
-   "momio": -125,
-   "casa": "FanDuel",
-   "prob_principal": 50.4,
-   "promedio": 3.3,
-   "pasos": [
-    {
-     "linea": 1.5,
-     "pick": "Cedric Coward Over 1.5",
-     "prob": 68.8,
-     "aciertos": 9,
-     "partidos": 10,
-     "momio_minimo": -193
-    },
-    {
-     "linea": 0.5,
-     "pick": "Cedric Coward Over 0.5",
-     "prob": 72.7,
-     "aciertos": 10,
-     "partidos": 10,
-     "momio_minimo": -230
-    }
-   ]
-  }
- ],
+ "escalera": [],
  "parlay": {
   "ids": [],
   "momio": 0,
@@ -125,23 +105,25 @@ window.PICKS = {
  "grupos": {
   "NFL": {
    "picks": 0,
-   "partidos": 1,
+   "partidos": 16,
    "ligas": [
     "NFL"
    ]
   },
   "NBA": {
    "picks": 0,
-   "partidos": 2,
+   "partidos": 0,
    "ligas": [
     "NBA"
    ]
   },
   "Futbol": {
    "picks": 0,
-   "partidos": 1,
+   "partidos": 26,
    "ligas": [
-    "Serie A"
+    "Premier League",
+    "Serie A",
+    "LaLiga"
    ]
   },
   "MLB": {
@@ -151,7 +133,7 @@ window.PICKS = {
   },
   "NHL": {
    "picks": 0,
-   "partidos": 0,
+   "partidos": 8,
    "ligas": [
     "NHL"
    ]
