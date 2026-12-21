@@ -1,85 +1,77 @@
 window.PICKS = {
- "actualizado": "2026-12-17 09:54",
+ "actualizado": "2026-12-21 06:47",
  "prueba": false,
  "manual": true,
  "api": false,
- "nota": "Edicion del jueves 17 de diciembre (a mano, sin la API): semana 15 de la NFL (16 partidos, consenso de VegasInsider), 8 totales NHL de hoy (DraftKings), Premier (9 partidos, bet365), Serie A (8) y LaLiga (9) con totales de SportsLine, que no dice la casa. Mahomes (muslo) espera jugar el lunes y Trevor Lawrence sigue en protocolo de conmocion. No entraron: props NBA (sin momio de casa o sin game log verificado), Bundesliga, Champions, Liga MX, UFC y tenis. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
+ "nota": "Edicion del lunes 21 de diciembre (a mano, sin la API): Monday Night Football Patriots @ Chiefs (bet365), lineas de la semana 16 de la NFL (24 a 28 dic, totales de DraftKings; spreads solo donde hay momio de los dos lados) y 3 totales NHL de hoy (momios sin casa indicada). Drake Maye sigue fuera; Mahomes aparece en duda pero se espera que juegue. No entraron: props NBA (ninguna pagina publico lineas con momio y casa para hoy), Chelsea-Aston Villa (sin momio del Under), Capitals-Maple Leafs y Blues-Panthers (sin momio del over/under), Champions y Europa League (descanso), Liga MX, UFC y tenis. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
  "fuentes": [
   [
-   "VegasInsider - momios NFL semana 15",
-   "https://www.vegasinsider.com/nfl/nfl-week-15-odds-2026/"
+   "Statz - Patriots @ Chiefs (bet365)",
+   "https://statz.ai/nfl/news/patriots-vs-chiefs-prediction-picks-odds-december-21-2026"
   ],
   [
-   "NFL.com - tabla 2026",
-   "https://www.nfl.com/standings/league/2026/reg"
+   "SI - Patriots @ Chiefs (FanDuel, lesiones)",
+   "https://si.com/betting/patriots-vs-chiefs-prediction-odds-spread-injuries-trends-for-nfl-week-15-2026"
   ],
   [
-   "NFL Records - tabla semana 14",
-   "https://nfl-records.com/standings/"
+   "Covers - Patriots @ Chiefs",
+   "https://www.covers.com/nfl/patriots-vs-chiefs-prediction-picks-odds-early-leans-week-15-2026"
   ],
   [
-   "SportsbookReview - lesiones semana 15",
-   "https://www.sportsbookreview.com/picks/nfl/injury-report-injuries-betting-impact-week-15-2026/"
+   "SI - momios semana 16 (DraftKings)",
+   "https://www.si.com/betting/nfl-week-16-opening-odds-for-every-game-bears-bills-seahawks-favored-on-christmas-lions-favored-vs-giants-2026"
   ],
   [
-   "Yahoo - lesiones NFL 17 dic",
-   "https://sports.yahoo.com/nfl/articles/trevor-lawrence-jeremiyah-love-5-133000885.html"
+   "SportsBettingDime - semana 16 (DraftKings)",
+   "https://www.sportsbettingdime.com/news/nfl/opening-nfl-week-16-odds-spread-total-moneyline-for-all-games/"
   ],
   [
-   "Predictem - Patriots @ Chiefs",
-   "https://www.predictem.com/nfl/patriots-at-chiefs-odds-nfl-pick-for-mnf-week-15/"
+   "CBS Sports - lineas semana 16",
+   "https://www.cbssports.com/nfl/news/nfl-week-16-odds-betting-lines-for-every-game-2026/"
   ],
   [
-   "ESPN - Lions 19-15 Vikings (1 nov)",
-   "https://www.espn.com/nfl/game/_/gameId/401873030/vikings-lions"
+   "Covers - semana 16 (horarios)",
+   "https://www.covers.com/nfl/week-16-odds-opening-lines-2026"
   ],
   [
-   "ESPN - momios NHL (DraftKings)",
-   "https://www.espn.com/nhl/odds/_/isEmbedded/true"
+   "CBS Sports - tabla NFL",
+   "https://www.cbssports.com/nfl/standings/"
   ],
   [
-   "Covers - momios NHL 17 dic",
-   "https://www.covers.com/sport/hockey/nhl/odds"
+   "ESPN - tabla NFL",
+   "https://www.espn.com/nfl/table"
   ],
   [
    "Hockey-Reference - tabla NHL",
    "https://www.hockey-reference.com/leagues/NHL_2027_standings.html"
   ],
   [
-   "Covers - momios Premier (bet365)",
-   "https://www.covers.com/sport/soccer/premier-league/odds"
+   "Champs or Chumps - tabla NHL",
+   "https://champsorchumps.us/summary/nhl/2027"
   ],
   [
-   "Football Web Pages - Premier League",
-   "https://www.footballwebpages.co.uk/premier-league"
+   "BangTheBook - Blue Jackets @ Flyers",
+   "https://bangthebook.com/columbus-blue-jackets-vs-philadelphia-flyers-prediction-2026-12-21/"
   ],
   [
-   "SNA - horarios Premier 19-21 dic",
-   "https://sportnewsafrica.com/en/news/premier-league-fixtures-weekend-schedule-and-kick-off-times-19-21-december-2026/"
+   "SportBusy - Mammoth @ Canucks",
+   "https://www.sportbusy.com/games/nhl/14173924-utah-mammoth-at-vancouver-canucks-2026-12-21/"
   ],
   [
-   "SportsLine - Serie A",
-   "https://www.sportsline.com/serie-a/odds/"
+   "SportBusy - Hurricanes @ Golden Knights",
+   "https://www.sportbusy.com/games/nhl/14173925-carolina-hurricanes-at-vegas-golden-knights-2026-12-21/"
   ],
   [
-   "Bloooog - tabla Serie A jornada 15",
-   "https://www.bloooog.it/2026/12/12/serie-a-2026-2027-15a-giornata-risultati-classifica-marcatori-tabellini-e-statistiche/"
+   "Ultimate Capper - NHL 21 dic",
+   "https://ultimatecapper.com/mondays-nhl-hockey-free-picks-predictions-12-21-26-238113/"
   ],
   [
-   "SportsLine - LaLiga",
-   "https://www.sportsline.com/laliga/odds/?sc=o"
+   "Sports Mole - NBA 21 dic (sin props)",
+   "https://www.sportsmole.co.uk/basketball/preview-index/nba-picks-today-best-bets-and-predictions-for-every-game--21-december-2026_611598.html"
   ],
   [
-   "Sky Sports - tabla LaLiga",
-   "https://www.skysports.com/football/deportivo-la-coruna-vs-real-madrid/table/7368691643175320232"
-  ],
-  [
-   "SNA - LaLiga (tabla y partidos)",
-   "https://sportnewsafrica.com/en/fixtures/laliga/"
-  ],
-  [
-   "Dimers - props NBA 17 dic (no usados)",
-   "https://www.dimers.com/nba/news/nba-player-props-12-17-2026-ac"
+   "Squawka - Chelsea vs Aston Villa",
+   "https://www.squawka.com/en/news/previews/chelsea-vs-aston-villa-predictions-betting-tips-21-12-26/"
   ]
  ],
  "reglas": {
@@ -92,8 +84,8 @@ window.PICKS = {
    "real": 43.5
   }
  },
- "partidos_analizados": 50,
- "candidatos": 66,
+ "partidos_analizados": 20,
+ "candidatos": 25,
  "descartados": [],
  "picks": [],
  "escalera": [],
@@ -105,7 +97,7 @@ window.PICKS = {
  "grupos": {
   "NFL": {
    "picks": 0,
-   "partidos": 16,
+   "partidos": 17,
    "ligas": [
     "NFL"
    ]
@@ -119,12 +111,8 @@ window.PICKS = {
   },
   "Futbol": {
    "picks": 0,
-   "partidos": 26,
-   "ligas": [
-    "Premier League",
-    "Serie A",
-    "LaLiga"
-   ]
+   "partidos": 0,
+   "ligas": []
   },
   "MLB": {
    "picks": 0,
@@ -133,7 +121,7 @@ window.PICKS = {
   },
   "NHL": {
    "picks": 0,
-   "partidos": 8,
+   "partidos": 3,
    "ligas": [
     "NHL"
    ]

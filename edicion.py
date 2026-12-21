@@ -1,6 +1,6 @@
 # ============================================
 # EDICION DE PICKLAB
-# Edicion: jueves 17 de diciembre de 2026 (NFL semana 15, NHL de hoy, Premier, Serie A y LaLiga)
+# Edicion: lunes 21 de diciembre de 2026 (MNF Patriots @ Chiefs, NFL semana 16 y NHL de hoy)
 #
 # Aqui van los datos que se juntan a mano (estadisticas, contexto y, si la API
 # no los trae, momios). La decision de cada pick la toma motor.py.
@@ -17,8 +17,8 @@ import motor
 import api_picks
 import historial
 
-EDICION = "jueves 17 de diciembre"
-FECHA_EDICION = "2026-12-17"  # para el historial (AAAA-MM-DD)
+EDICION = "lunes 21 de diciembre"
+FECHA_EDICION = "2026-12-21"  # para el historial (AAAA-MM-DD)
 
 sin_comision = motor.sin_comision
 
@@ -30,15 +30,15 @@ def texto_linea(punto):
 
 # ---------- NBA: props de esta noche ----------
 
-# Jueves 17 dic (Blazers-Pacers, Mavericks-76ers, Hawks-Nuggets): sin props. Solo aparecio el Over con casa de LeBron
-# asistencias 6.5 y no se pudo verificar su game log; los demas precios eran de Kalshi (no es casa) o sin casa.
+# Lunes 21 dic (10 partidos): sin props. Ninguna pagina revisada (Sports Mole, Covers, The Sporting Base)
+# publico lineas de jugadores con momio y casa para hoy.
 PROPS_NBA = [
 ]
 
 
 # ---------- NFL: props de jugadores ----------
 # Mismo formato. Valores: todos los partidos que jugo en 2026 (NFL.com game logs), del mas viejo al mas nuevo.
-# Jueves 17 dic: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
+# Lunes 21 dic: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
 PROPS_NFL = [
 ]
 
@@ -57,84 +57,82 @@ DRAFTEA = [
 ]
 
 
-# ---------- NFL: semana 15 (jueves 17 a lunes 21 dic) ----------
+# ---------- NFL: MNF semana 15 (lunes 21 dic) y semana 16 (24 a 28 dic) ----------
 # Equipo: (partidos jugados, puntos a favor, puntos en contra)
-# Tabla despues de la semana 14: nfl-records.com y NFL.com coinciden en los 32 equipos.
+# Tabla despues del domingo de la semana 15 (CBS Sports). Se comprobo contra la tabla de ESPN de la semana 14:
+# la diferencia de cada equipo es exactamente el marcador de su partido de la semana 15 (los dos equipos cuadran).
 NFL_EQUIPOS = {
-    "BUF": ("Bills", 13, 390, 281), "NE": ("Patriots", 13, 291, 286), "NYJ": ("Jets", 13, 266, 314),
-    "MIA": ("Dolphins", 13, 202, 343), "CIN": ("Bengals", 13, 357, 271), "PIT": ("Steelers", 13, 263, 243),
-    "CLE": ("Browns", 13, 255, 259), "BAL": ("Ravens", 13, 297, 353), "JAX": ("Jaguars", 13, 360, 223),
-    "HOU": ("Texans", 13, 314, 280), "IND": ("Colts", 13, 268, 331), "TEN": ("Titans", 13, 268, 378),
-    "DEN": ("Broncos", 13, 306, 269), "KC": ("Chiefs", 13, 318, 216), "LV": ("Raiders", 13, 309, 381),
-    "LAC": ("Chargers", 13, 231, 339), "NYG": ("Giants", 13, 293, 315), "WSH": ("Commanders", 13, 287, 306),
-    "DAL": ("Cowboys", 13, 385, 387), "PHI": ("Eagles", 13, 244, 341), "CHI": ("Bears", 13, 357, 264),
-    "DET": ("Lions", 13, 374, 295), "MIN": ("Vikings", 13, 254, 201), "GB": ("Packers", 13, 309, 307),
-    "CAR": ("Panthers", 13, 361, 354), "TB": ("Buccaneers", 13, 296, 291), "NO": ("Saints", 13, 279, 361),
-    "ATL": ("Falcons", 13, 240, 333), "SF": ("49ers", 13, 396, 258), "SEA": ("Seahawks", 13, 314, 215),
-    "LAR": ("Rams", 13, 296, 244), "ARI": ("Cardinals", 13, 247, 388),
+    "BUF": ("Bills", 14, 424, 309), "NE": ("Patriots", 13, 291, 286), "NYJ": ("Jets", 14, 301, 328),
+    "MIA": ("Dolphins", 14, 209, 371), "CIN": ("Bengals", 14, 377, 316), "PIT": ("Steelers", 14, 276, 256),
+    "CLE": ("Browns", 14, 268, 280), "BAL": ("Ravens", 14, 310, 366), "JAX": ("Jaguars", 14, 376, 233),
+    "HOU": ("Texans", 14, 324, 296), "IND": ("Colts", 14, 282, 351), "TEN": ("Titans", 14, 288, 392),
+    "DEN": ("Broncos", 14, 337, 299), "KC": ("Chiefs", 13, 318, 216), "LV": ("Raiders", 14, 339, 412),
+    "LAC": ("Chargers", 14, 252, 370), "NYG": ("Giants", 14, 314, 328), "WSH": ("Commanders", 14, 308, 328),
+    "DAL": ("Cowboys", 14, 408, 417), "PHI": ("Eagles", 14, 261, 366), "CHI": ("Bears", 14, 385, 298),
+    "DET": ("Lions", 14, 401, 319), "MIN": ("Vikings", 14, 278, 228), "GB": ("Packers", 14, 337, 314),
+    "CAR": ("Panthers", 14, 406, 374), "TB": ("Buccaneers", 14, 316, 323), "NO": ("Saints", 14, 311, 381),
+    "ATL": ("Falcons", 14, 262, 354), "SF": ("49ers", 14, 427, 279), "SEA": ("Seahawks", 14, 339, 232),
+    "LAR": ("Rams", 14, 326, 267), "ARI": ("Cardinals", 14, 261, 423),
 }
 
 # visitante, local, spread del local, momio visitante, momio local, total, over, under, hora UTC, neutral, casa
-# Consenso de VegasInsider (16 dic, 7:48 pm), spread y total con momio de los dos lados.
-CASA_NFL = "Consenso VegasInsider"
+# MNF: bet365 (Statz, 20 dic; decimales 1.90/1.92 y 1.93/1.88 pasados a americano). FanDuel (SI, 16 dic) tenia 10.5 y 38.5.
+# Semana 16: totales de DraftKings (SI, 21 dic). El spread solo se evalua donde SportsBettingDime (DraftKings, 20 dic)
+# trae el momio de los dos lados con la misma linea que SI; en los demas SI solo trae un lado (spread = None).
+CASA_NFL = "DraftKings"
 NFL_PARTIDOS = [
-    ("SF", "LAC", 10.5, -106, -114, 50.5, -114, -106, "2026-12-18T01:15:00Z", False),
-    ("SEA", "PHI", 11.5, -108, -111, 38.5, -115, -105, "2026-12-19T22:00:00Z", False),
-    ("CHI", "BUF", -3, -114, -105, 56.5, -117, -102, "2026-12-20T01:20:00Z", False),
-    ("CIN", "CAR", 3.5, -113, -106, 55.5, -112, -107, "2026-12-20T18:00:00Z", False),
-    ("CLE", "NYG", -3, -121, 101, 41.5, -106, -113, "2026-12-20T18:00:00Z", False),
-    ("JAX", "HOU", -3, -121, 101, 42.5, -113, -106, "2026-12-20T18:00:00Z", False),
-    ("BAL", "PIT", -2.5, -104, -115, 39.5, -114, -105, "2026-12-20T18:00:00Z", False),
-    ("ATL", "WSH", -5.5, -111, -108, 41.5, -107, -112, "2026-12-20T18:00:00Z", False),
-    ("MIA", "GB", -13.5, -110, -109, 42.5, -111, -108, "2026-12-20T18:00:00Z", False),
-    ("NO", "TB", -6.5, -104, -115, 42.5, -114, -105, "2026-12-20T18:00:00Z", False),
-    ("IND", "TEN", 1.5, -106, -113, 48.5, -105, -115, "2026-12-20T18:00:00Z", False),
-    ("NYJ", "ARI", 5.5, -105, -114, 43.5, -110, -109, "2026-12-20T21:05:00Z", False),
-    ("DEN", "LV", 7, -108, -111, 45.5, -106, -113, "2026-12-20T21:25:00Z", False),
-    ("DAL", "LAR", -3.5, -117, -102, 51.5, -112, -107, "2026-12-20T21:25:00Z", False),
-    ("DET", "MIN", -4.5, -112, -107, 44.5, -114, -105, "2026-12-21T01:20:00Z", False),
-    ("NE", "KC", -10.5, -109, -110, 37.5, -110, -110, "2026-12-22T01:15:00Z", False),
+    ("NE", "KC", -10.5, -111, -109, 37.5, -108, -114, "2026-12-22T01:15:00Z", False, "bet365"),
+    ("HOU", "PHI", 8.5, None, None, 37.5, -110, -110, "2026-12-25T01:15:00Z", False),
+    ("GB", "CHI", -4.5, -114, -105, 47.5, -115, -104, "2026-12-25T18:00:00Z", False),
+    ("BUF", "DEN", 3.5, None, None, 49.5, -110, -110, "2026-12-25T21:30:00Z", False),
+    ("LAR", "SEA", -4.5, None, None, 41.5, -103, -116, "2026-12-26T01:15:00Z", False),
+    ("CIN", "IND", 7, None, None, 53.5, -110, -110, "2026-12-26T21:30:00Z", False),
+    ("WSH", "MIN", -7, None, None, 43.5, -104, -115, "2026-12-27T01:00:00Z", False),
+    ("TB", "ATL", 2.5, None, None, 42.5, -110, -110, "2026-12-27T18:00:00Z", False),
+    ("ARI", "NO", -4.5, None, None, 44.5, -110, -110, "2026-12-27T18:00:00Z", False),
+    ("LAC", "MIA", 4.5, None, None, 41.5, -110, -110, "2026-12-27T18:00:00Z", False),
+    ("NE", "NYJ", -3, None, None, 40.5, -110, -110, "2026-12-27T18:00:00Z", False),
+    ("CAR", "PIT", 1.5, -110, -110, 43.5, -110, -110, "2026-12-27T18:00:00Z", False),
+    ("CLE", "BAL", -1.5, -116, -103, 40.5, -110, -110, "2026-12-27T18:00:00Z", False),
+    ("TEN", "LV", -2.5, None, None, 51.5, -105, -114, "2026-12-27T21:05:00Z", False),
+    ("SF", "KC", 2.5, -117, -103, 48.5, -110, -110, "2026-12-27T21:25:00Z", False),
+    ("JAX", "DAL", 3.5, None, None, 53.5, -110, -110, "2026-12-28T01:20:00Z", False),
+    ("NYG", "DET", -6.5, None, None, 49.5, -110, -110, "2026-12-29T01:15:00Z", False),
 ]
 
 
 # ---------- NHL de hoy: totales ----------
-# (partidos, goles a favor, goles en contra)  Hockey-Reference (17 dic)
+# (partidos, goles a favor, goles en contra)  Hockey-Reference (copia del 20 dic; partidos hasta el 19 dic).
+# Champs or Chumps (hasta el 19 dic) coincide en partidos jugados y record de los 32 equipos.
 NHL_EQUIPOS = {
-    "OTT": ("Senators", 36, 116, 97), "FLA": ("Panthers", 35, 115, 101), "TB": ("Lightning", 33, 104, 101),
-    "MTL": ("Canadiens", 35, 101, 104), "BOS": ("Bruins", 33, 115, 100), "BUF": ("Sabres", 34, 108, 113),
-    "TOR": ("Maple Leafs", 35, 103, 117), "DET": ("Red Wings", 33, 85, 105), "CAR": ("Hurricanes", 33, 138, 69),
-    "NJ": ("Devils", 34, 141, 97), "NYR": ("Rangers", 35, 99, 108), "NYI": ("Islanders", 34, 98, 99),
-    "WSH": ("Capitals", 31, 115, 103), "PHI": ("Flyers", 36, 96, 116), "PIT": ("Penguins", 34, 105, 116),
-    "CBJ": ("Blue Jackets", 32, 83, 103), "MIN": ("Wild", 36, 126, 92), "COL": ("Avalanche", 34, 131, 94),
-    "DAL": ("Stars", 32, 100, 83), "UTA": ("Mammoth", 36, 120, 122), "NSH": ("Predators", 34, 110, 105),
-    "WPG": ("Jets", 36, 111, 114), "STL": ("Blues", 35, 113, 116), "CHI": ("Blackhawks", 34, 83, 132),
-    "EDM": ("Oilers", 36, 130, 100), "VGK": ("Golden Knights", 35, 122, 107), "ANA": ("Ducks", 36, 133, 134),
-    "SJ": ("Sharks", 38, 110, 145), "SEA": ("Kraken", 32, 109, 114), "CGY": ("Flames", 35, 88, 125),
-    "LA": ("Kings", 31, 91, 101), "VAN": ("Canucks", 37, 96, 162),
+    "OTT": ("Senators", 37, 117, 102), "FLA": ("Panthers", 36, 119, 102), "TB": ("Lightning", 35, 113, 105),
+    "MTL": ("Canadiens", 37, 108, 111), "BOS": ("Bruins", 35, 120, 110), "BUF": ("Sabres", 35, 112, 116),
+    "TOR": ("Maple Leafs", 37, 105, 124), "DET": ("Red Wings", 35, 91, 111), "CAR": ("Hurricanes", 35, 142, 73),
+    "NJ": ("Devils", 36, 148, 100), "NYR": ("Rangers", 36, 100, 113), "NYI": ("Islanders", 35, 101, 101),
+    "WSH": ("Capitals", 33, 118, 112), "PHI": ("Flyers", 37, 101, 118), "PIT": ("Penguins", 36, 112, 123),
+    "CBJ": ("Blue Jackets", 34, 93, 111), "MIN": ("Wild", 38, 132, 98), "COL": ("Avalanche", 35, 134, 98),
+    "DAL": ("Stars", 34, 103, 92), "UTA": ("Mammoth", 38, 123, 125), "NSH": ("Predators", 35, 115, 106),
+    "WPG": ("Jets", 37, 115, 116), "STL": ("Blues", 37, 123, 121), "CHI": ("Blackhawks", 35, 88, 133),
+    "EDM": ("Oilers", 38, 138, 103), "VGK": ("Golden Knights", 36, 124, 110), "ANA": ("Ducks", 37, 135, 137),
+    "SJ": ("Sharks", 39, 112, 146), "SEA": ("Kraken", 34, 116, 123), "CGY": ("Flames", 37, 92, 133),
+    "LA": ("Kings", 33, 99, 109), "VAN": ("Canucks", 38, 97, 164),
 }
 
-# visitante, local, linea, over, under, hora UTC
-# Jueves 17 dic: DraftKings (pagina de momios de ESPN, copia del 16 dic en la noche; lineas comparadas con Covers del 17 dic).
-# CBS lista los juegos del 16 dic y ninguno de estos equipos jugo ayer.
-CASA_NHL = "DraftKings"
+# visitante, local, linea, over, under, hora UTC, casa
+# Lunes 21 dic: 5 partidos. Capitals @ Maple Leafs y Blues @ Panthers (6.5) no tienen momio de over/under publicado: fuera.
+# Los momios que si hay no dicen la casa: si alguno pasa las reglas, confirmalo en tu casa antes de apostar.
+CASA_NHL = "Casa no indicada"
 NHL_PARTIDOS = [
-    ("LA", "PIT", 6.5, 102, -122, "2026-12-18T00:00:00Z"),
-    ("SEA", "CBJ", 6.5, 105, -125, "2026-12-18T00:00:00Z"),
-    ("CGY", "TB", 6.5, 110, -130, "2026-12-18T00:00:00Z"),
-    ("STL", "BOS", 6.5, -105, -115, "2026-12-18T00:00:00Z"),
-    ("DET", "WSH", 6.5, -102, -118, "2026-12-18T00:00:00Z"),
-    ("TOR", "NJ", 6.5, -102, -118, "2026-12-18T00:30:00Z"),
-    ("DAL", "EDM", 5.5, -108, -112, "2026-12-18T01:00:00Z"),
-    ("CAR", "UTA", 6.5, -112, -108, "2026-12-18T02:00:00Z"),
+    ("CBJ", "PHI", 5.5, -135, 114, "2026-12-22T00:00:00Z", "BangTheBook (casa no indicada, 20 dic)"),
+    ("UTA", "VAN", 6.5, 105, -105, "2026-12-22T02:00:00Z", "SportBusy (casa no indicada)"),
+    ("CAR", "VGK", 6.5, 104, -104, "2026-12-22T03:00:00Z", "SportBusy (casa no indicada)"),
 ]
 
 
 # ---------- Futbol: totales ----------
 # Formato: (partidos, goles a favor, goles en contra); partidos: (local, visitante, linea, over, under, hora UTC, casa)
-# Premier (jornada 16): momios de bet365 en Covers, tabla de footballwebpages (14 dic). Chelsea-Aston Villa (lunes) sin momio.
-# Serie A (jornada 16): tabla de bloooog.it; LaLiga (jornada 17): tabla de Sky Sports (14 dic), GD igual a la de SNA.
-# OJO: los totales de Serie A y LaLiga son de SportsLine, que trae los dos lados pero NO dice la casa.
-# Sirven para analizar; si alguno pasa las reglas hay que confirmarlo en una casa con nombre antes de publicarlo.
+# Lunes 21 a miercoles 23 dic: solo Chelsea vs Aston Villa (Premier, lunes 20:00 UTC). bet365 da Over 2.5 a -200 (Squawka)
+# pero no se encontro el Under, asi que no entra. Las tablas se quedan de la edicion pasada (no hay partidos que analizar).
 EPL_EQUIPOS = {
     "Arsenal": (15, 25, 12), "Man City": (15, 30, 20), "Brighton": (15, 28, 11), "Liverpool": (15, 21, 15),
     "Brentford": (15, 28, 13), "Hull City": (15, 21, 14), "Leeds": (15, 19, 12), "Chelsea": (15, 30, 27),
@@ -143,15 +141,6 @@ EPL_EQUIPOS = {
     "Sunderland": (15, 12, 23), "Ipswich": (15, 18, 31), "Man United": (15, 19, 32), "Crystal Palace": (15, 20, 36),
 }
 EPL_PARTIDOS = [
-    ("Brentford", "Newcastle", 2.5, -162, 130, "2026-12-19T12:30:00Z", "bet365"),
-    ("Bournemouth", "Coventry", 3.5, 138, -175, "2026-12-19T15:00:00Z", "bet365"),
-    ("Leeds", "Fulham", 2.5, 100, -125, "2026-12-19T15:00:00Z", "bet365"),
-    ("Man City", "Hull City", 3.5, 100, -125, "2026-12-19T15:00:00Z", "bet365"),
-    ("Liverpool", "Tottenham", 2.5, -162, 130, "2026-12-19T17:30:00Z", "bet365"),
-    ("Brighton", "Ipswich", 3.5, 138, -175, "2026-12-20T14:00:00Z", "bet365"),
-    ("Nottm Forest", "Everton", 2.5, 110, -137, "2026-12-20T14:00:00Z", "bet365"),
-    ("Sunderland", "Crystal Palace", 2.5, 100, -125, "2026-12-20T14:00:00Z", "bet365"),
-    ("Arsenal", "Man United", 3.5, 110, -137, "2026-12-20T16:30:00Z", "bet365"),
 ]
 SERIEA_EQUIPOS = {
     "Lazio": (15, 34, 13), "Inter": (15, 43, 24), "AC Milan": (15, 31, 15), "Roma": (15, 41, 14), "Como": (15, 25, 13),
@@ -161,14 +150,6 @@ SERIEA_EQUIPOS = {
     "Parma": (15, 11, 26), "Venezia": (15, 10, 26), "Udinese": (15, 16, 33),
 }
 SERIEA_PARTIDOS = [
-    ("Frosinone", "Lazio", 3.5, -118, -106, "2026-12-18T17:30:00Z"),
-    ("Lecce", "Inter", 3.5, -102, -123, "2026-12-18T19:45:00Z"),
-    ("Sassuolo", "Parma", 2.5, -121, -104, "2026-12-19T14:00:00Z"),
-    ("AC Milan", "Como", 2.5, -139, 106, "2026-12-19T17:00:00Z"),
-    ("Roma", "Juventus", 2.5, -142, 111, "2026-12-19T19:45:00Z"),
-    ("Torino", "Cagliari", 2.5, 107, -138, "2026-12-20T14:00:00Z"),
-    ("Venezia", "Monza", 2.5, -124, -105, "2026-12-20T14:00:00Z"),
-    ("Atalanta", "Napoli", 3.5, 115, -150, "2026-12-20T19:45:00Z"),
 ]
 LALIGA_EQUIPOS = {
     "Barcelona": (17, 68, 18), "Real Madrid": (17, 44, 14), "Atletico Madrid": (17, 37, 22), "Betis": (16, 28, 23),
@@ -178,15 +159,6 @@ LALIGA_EQUIPOS = {
     "Levante": (16, 22, 30), "Getafe": (16, 8, 26), "Elche": (16, 17, 26), "Malaga": (16, 13, 40),
 }
 LALIGA_PARTIDOS = [
-    ("Sevilla", "Racing Santander", 3.5, 115, -148, "2026-12-19T13:00:00Z"),
-    ("Valencia", "Espanyol", 2.5, 109, -139, "2026-12-19T15:15:00Z"),
-    ("Osasuna", "Villarreal", 2.5, -135, 108, "2026-12-19T17:30:00Z"),
-    ("Barcelona", "Real Sociedad", 4.5, -115, -111, "2026-12-19T20:00:00Z"),
-    ("Rayo Vallecano", "Malaga", 2.5, -152, 120, "2026-12-20T13:00:00Z"),
-    ("Celta", "Atletico Madrid", 2.5, -107, -121, "2026-12-20T15:15:00Z"),
-    ("Getafe", "Levante", 2.5, 115, -149, "2026-12-20T17:30:00Z"),
-    ("Alaves", "Elche", 2.5, -116, -110, "2026-12-20T17:30:00Z"),
-    ("Deportivo", "Real Madrid", 3.5, -117, -111, "2026-12-20T20:00:00Z"),
 ]
 BUNDES_EQUIPOS = {}
 BUNDES_PARTIDOS = []
@@ -199,14 +171,11 @@ UCL_PARTIDOS = []
 BR = "https://www.basketball-reference.com/boxscores/"
 CBS = "https://www.cbssports.com/nfl/gametracker/boxscore/"
 ULTIMO_DUELO = {
-    "nfl_DET_MIN": {"fecha": "2026-11-01", "liga": "NFL 2026", "marcador": [["Vikings", 15], ["Lions", 19]],
-                    "detalle": "En Detroit, semana 8", "fuente": "https://www.espn.com/nfl/game/_/gameId/401873030/vikings-lions"},
-    "nfl_DEN_LV": {"fecha": "2026-11-22", "liga": "NFL 2026", "marcador": [["Raiders", 24], ["Broncos", 38]],
-                   "detalle": "En Denver, semana 11"},
+    # Lunes 21 dic: no se encontro el ultimo enfrentamiento con marcador en 2 fuentes para los partidos de esta edicion.
 }
 
 # Ultimo partido de cada jugador contra el rival de hoy: pts, reb, ast, tri (triples metidos), min (minutos)
-# Jueves 17 dic: sin props, no aplica.
+# Lunes 21 dic: sin props, no aplica.
 ULTIMO_DUELO_JUGADOR = {
 }
 
@@ -279,10 +248,8 @@ CONTEXTO_JUGADOR = {
 
 # Por partido (clave "evento" o, para la API, el texto "Visitante @ Local")
 CONTEXTO_EVENTO = {
-    "nfl_NE_KC": [ajuste("Chiefs", 0.01, "Drake Maye (QB de NE) sigue fuera por perone fracturado; DeVito lleva 3 aperturas y trae dolor de costillas (SBR, Predictem)"),
+    "nfl_NE_KC": [ajuste("Chiefs", 0.01, "Drake Maye (QB de NE) fuera por el perone; abre Tommy DeVito, en duda por el pecho/costillas (SI, Statz, Covers)"),
                   ajuste("Under", 0.01, "Patriots sin su QB titular: menos puntos esperados")],
-    "nfl_NO_TB": [ajuste("Buccaneers", 0.01, "Tyler Shough (QB de NO) fuera por el hombro (SBR, Yahoo)"),
-                  ajuste("Under", 0.01, "Saints sin su QB titular: menos puntos esperados")],
 }
 
 # Estadisticas por liga para el modelo de los picks de la API (pj, a favor, en contra).
@@ -445,7 +412,9 @@ def picks_nfl():
 
 def picks_nhl():
     salida = []
-    for vis, loc, total, m_over, m_under, fecha in NHL_PARTIDOS:
+    for fila in NHL_PARTIDOS:
+        vis, loc, total, m_over, m_under, fecha = fila[:6]
+        casa = fila[6] if len(fila) > 6 else CASA_NHL
         nv, gv, gfv, gav = NHL_EQUIPOS[vis]
         nl, gl, gfl, gal = NHL_EQUIPOS[loc]
         lam_loc = (gfl / gl + gav / gv) / 2
@@ -457,8 +426,8 @@ def picks_nhl():
                 str(round(lam_loc, 2)) + ", " + nv + " " + str(round(lam_vis, 2)) + ")")
         evento = "nhl_" + vis + "_" + loc
         args = (evento, "NHL", "NHL", nv + " @ " + nl, fecha, "Totales", "Total de goles")
-        a = pick_equipo(*args, "Over " + texto_linea(total), m_over, p_over_m, p_over, min(gv, gl), expl, {"lado": "Over"}, CASA_NHL)
-        b = pick_equipo(*args, "Under " + texto_linea(total), m_under, p_under_m, 1 - p_over, min(gv, gl), expl, {"lado": "Under"}, CASA_NHL)
+        a = pick_equipo(*args, "Over " + texto_linea(total), m_over, p_over_m, p_over, min(gv, gl), expl, {"lado": "Over"}, casa)
+        b = pick_equipo(*args, "Under " + texto_linea(total), m_under, p_under_m, 1 - p_over, min(gv, gl), expl, {"lado": "Under"}, casa)
         salida.append(mejor_de(a, b))
     return salida
 
@@ -657,33 +626,32 @@ def main():
               ", ".join(str(p["linea"]) + " " + str(p["prob"]) + "% (" + str(p["aciertos"]) + "/" + str(p["partidos"]) + ", min " + str(p["momio_minimo"]) + ")" for p in e["pasos"]))
 
 
-NOTA = ("Edicion del " + EDICION + " (a mano, sin la API): semana 15 de la NFL (16 partidos, consenso de VegasInsider), "
-        "8 totales NHL de hoy (DraftKings), Premier (9 partidos, bet365), Serie A (8) y LaLiga (9) con totales de SportsLine, "
-        "que no dice la casa. Mahomes (muslo) espera jugar el lunes y Trevor Lawrence sigue en protocolo de conmocion. "
-        "No entraron: props NBA (sin momio de casa o sin game log verificado), Bundesliga, Champions, Liga MX, UFC y tenis. "
+NOTA = ("Edicion del " + EDICION + " (a mano, sin la API): Monday Night Football Patriots @ Chiefs (bet365), "
+        "lineas de la semana 16 de la NFL (24 a 28 dic, totales de DraftKings; spreads solo donde hay momio de los dos lados) "
+        "y 3 totales NHL de hoy (momios sin casa indicada). Drake Maye sigue fuera; Mahomes aparece en duda pero se espera que juegue. "
+        "No entraron: props NBA (ninguna pagina publico lineas con momio y casa para hoy), Chelsea-Aston Villa (sin momio del Under), "
+        "Capitals-Maple Leafs y Blues-Panthers (sin momio del over/under), Champions y Europa League (descanso), Liga MX, UFC y tenis. "
         "Los momios cambian: revisa tu casa antes de apostar. "
         "Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.")
 
 FUENTES = [
-    ["VegasInsider - momios NFL semana 15", "https://www.vegasinsider.com/nfl/nfl-week-15-odds-2026/"],
-    ["NFL.com - tabla 2026", "https://www.nfl.com/standings/league/2026/reg"],
-    ["NFL Records - tabla semana 14", "https://nfl-records.com/standings/"],
-    ["SportsbookReview - lesiones semana 15", "https://www.sportsbookreview.com/picks/nfl/injury-report-injuries-betting-impact-week-15-2026/"],
-    ["Yahoo - lesiones NFL 17 dic", "https://sports.yahoo.com/nfl/articles/trevor-lawrence-jeremiyah-love-5-133000885.html"],
-    ["Predictem - Patriots @ Chiefs", "https://www.predictem.com/nfl/patriots-at-chiefs-odds-nfl-pick-for-mnf-week-15/"],
-    ["ESPN - Lions 19-15 Vikings (1 nov)", "https://www.espn.com/nfl/game/_/gameId/401873030/vikings-lions"],
-    ["ESPN - momios NHL (DraftKings)", "https://www.espn.com/nhl/odds/_/isEmbedded/true"],
-    ["Covers - momios NHL 17 dic", "https://www.covers.com/sport/hockey/nhl/odds"],
+    ["Statz - Patriots @ Chiefs (bet365)", "https://statz.ai/nfl/news/patriots-vs-chiefs-prediction-picks-odds-december-21-2026"],
+    ["SI - Patriots @ Chiefs (FanDuel, lesiones)", "https://si.com/betting/patriots-vs-chiefs-prediction-odds-spread-injuries-trends-for-nfl-week-15-2026"],
+    ["Covers - Patriots @ Chiefs", "https://www.covers.com/nfl/patriots-vs-chiefs-prediction-picks-odds-early-leans-week-15-2026"],
+    ["SI - momios semana 16 (DraftKings)", "https://www.si.com/betting/nfl-week-16-opening-odds-for-every-game-bears-bills-seahawks-favored-on-christmas-lions-favored-vs-giants-2026"],
+    ["SportsBettingDime - semana 16 (DraftKings)", "https://www.sportsbettingdime.com/news/nfl/opening-nfl-week-16-odds-spread-total-moneyline-for-all-games/"],
+    ["CBS Sports - lineas semana 16", "https://www.cbssports.com/nfl/news/nfl-week-16-odds-betting-lines-for-every-game-2026/"],
+    ["Covers - semana 16 (horarios)", "https://www.covers.com/nfl/week-16-odds-opening-lines-2026"],
+    ["CBS Sports - tabla NFL", "https://www.cbssports.com/nfl/standings/"],
+    ["ESPN - tabla NFL", "https://www.espn.com/nfl/table"],
     ["Hockey-Reference - tabla NHL", "https://www.hockey-reference.com/leagues/NHL_2027_standings.html"],
-    ["Covers - momios Premier (bet365)", "https://www.covers.com/sport/soccer/premier-league/odds"],
-    ["Football Web Pages - Premier League", "https://www.footballwebpages.co.uk/premier-league"],
-    ["SNA - horarios Premier 19-21 dic", "https://sportnewsafrica.com/en/news/premier-league-fixtures-weekend-schedule-and-kick-off-times-19-21-december-2026/"],
-    ["SportsLine - Serie A", "https://www.sportsline.com/serie-a/odds/"],
-    ["Bloooog - tabla Serie A jornada 15", "https://www.bloooog.it/2026/12/12/serie-a-2026-2027-15a-giornata-risultati-classifica-marcatori-tabellini-e-statistiche/"],
-    ["SportsLine - LaLiga", "https://www.sportsline.com/laliga/odds/?sc=o"],
-    ["Sky Sports - tabla LaLiga", "https://www.skysports.com/football/deportivo-la-coruna-vs-real-madrid/table/7368691643175320232"],
-    ["SNA - LaLiga (tabla y partidos)", "https://sportnewsafrica.com/en/fixtures/laliga/"],
-    ["Dimers - props NBA 17 dic (no usados)", "https://www.dimers.com/nba/news/nba-player-props-12-17-2026-ac"],
+    ["Champs or Chumps - tabla NHL", "https://champsorchumps.us/summary/nhl/2027"],
+    ["BangTheBook - Blue Jackets @ Flyers", "https://bangthebook.com/columbus-blue-jackets-vs-philadelphia-flyers-prediction-2026-12-21/"],
+    ["SportBusy - Mammoth @ Canucks", "https://www.sportbusy.com/games/nhl/14173924-utah-mammoth-at-vancouver-canucks-2026-12-21/"],
+    ["SportBusy - Hurricanes @ Golden Knights", "https://www.sportbusy.com/games/nhl/14173925-carolina-hurricanes-at-vegas-golden-knights-2026-12-21/"],
+    ["Ultimate Capper - NHL 21 dic", "https://ultimatecapper.com/mondays-nhl-hockey-free-picks-predictions-12-21-26-238113/"],
+    ["Sports Mole - NBA 21 dic (sin props)", "https://www.sportsmole.co.uk/basketball/preview-index/nba-picks-today-best-bets-and-predictions-for-every-game--21-december-2026_611598.html"],
+    ["Squawka - Chelsea vs Aston Villa", "https://www.squawka.com/en/news/previews/chelsea-vs-aston-villa-predictions-betting-tips-21-12-26/"],
 ]
 
 if __name__ == "__main__":
