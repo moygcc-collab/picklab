@@ -1,69 +1,61 @@
 window.PICKS = {
- "actualizado": "2026-12-24 09:47",
+ "actualizado": "2026-12-28 06:44",
  "prueba": false,
  "manual": true,
  "api": false,
- "nota": "Edicion del jueves 24 de diciembre (a mano, sin la API): los 16 partidos de la semana 16 de la NFL (jueves 24 a lunes 28 dic; spread y total con momio de los dos lados, consenso de VegasInsider del 23 dic) y 6 partidos de Premier League del 26 y 27 dic (BetRivers y bet365). Eagles con su tercer QB (Tanner McKee) y Steelers con Will Howard. No entraron: props NBA de Navidad (no se encontraron lineas 2026 con momio), NHL (pausa de Navidad; sin momios para el 27-28), Everton-Sunderland, Fulham-Brighton, Ipswich-Brentford y Hull-Liverpool (momios sin verificar), LaLiga, Bundesliga, Champions y Europa League (descanso), Serie A, Liga MX, UFC y tenis. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
+ "nota": "Edicion del lunes 28 de diciembre (a mano, sin la API): Monday Night Football Giants @ Lions (total 50.5, FOX Sports), los totales de los 16 partidos de la semana 17 de la NFL (31 dic a 4 ene; DraftKings via SI, comparados con ESPN) y Aston Villa vs Liverpool del miercoles 30 (Over/Under 2.5). Tabla NFL actualizada con la semana 16 (CBS y ESPN). Spreads NFL sin evaluar: ninguna fuente dio el momio de los dos lados. No entraron: props NBA (no se encontraron lineas de hoy con momio), NHL (momios sin par en la misma linea y tabla sin actualizar), los otros 9 partidos de Premier del 29-30 dic (sin Over/Under verificado), Champions y Europa League (descanso), LaLiga, Serie A, Bundesliga, Ligue 1 y Liga MX (sin partidos lunes a miercoles), UFC y tenis. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
  "fuentes": [
   [
-   "VegasInsider - momios semana 16",
-   "https://www.vegasinsider.com/nfl/nfl-week-16-odds-2026/"
+   "FOX Sports - Giants @ Lions (momios y lesiones)",
+   "https://www.foxsports.com/nfl/week-16-new-york-giants-vs-detroit-lions-dec-28-2026-game-boxscore-11129?tab=odds"
   ],
   [
-   "FOX Sports - lineas semana 16 (bet365)",
-   "https://www.foxsports.com/stories/nfl/2026-nfl-odds-week-16-lines-spreads-results-all-16-games"
+   "Covers - Giants vs Lions",
+   "https://www.covers.com/nfl/giants-vs-lions-prediction-picks-odds-early-leans-week-16-2026"
   ],
   [
-   "FOX Sports - partidos de Navidad (DraftKings)",
-   "https://amp.foxsports.com/stories/nfl/2026-nfl-christmas-odds-lines-spreads-what-know-all-4-games"
+   "Predictem - Giants at Lions",
+   "https://www.predictem.com/nfl/giants-at-lions-prediction-odds-mnf-week-16-pick/"
   ],
   [
-   "SportsbookReview - semana 16 (horarios)",
-   "https://www.sportsbookreview.com/picks/nfl/week-16-odds-betting-lines-2026/"
+   "ABC7 / AP - previa Giants-Lions",
+   "https://abc7ny.com/post/lions-giants-meet-monday-night-motown-both-hoping-take-step-winning-division-title/20193921/"
   ],
   [
-   "CBS Sports - lineas semana 16",
-   "https://www.cbssports.com/nfl/news/nfl-week-16-odds-betting-lines-for-every-game-2026/"
+   "SI - momios semana 17 (DraftKings)",
+   "https://www.si.com/betting/nfl-week-17-opening-odds-for-every-game-broncos-favored-vs-patriots-on-sunday-night-bengals-packers-favored-2026"
   ],
   [
-   "FOX Sports - Patriots 23-20 Chiefs",
-   "https://www.foxsports.com/articles/nfl/patriots-beat-the-chiefs-2320-on-devitotohenry-td-pass-with-8-seconds-left-in-wild-comeback"
+   "ESPN - calendario y lineas semana 17",
+   "https://www.espn.com/nfl/schedule/_/week/17/year/2026/seasontype/2"
   ],
   [
-   "theScore - Patriots 23-20 Chiefs",
-   "https://www.thescore.com/nfl/news/3690747/patriots-stun-chiefs-on-mnf-after-de-vito-leads-game-winning-drive"
+   "VegasOdds - spreads semana 17",
+   "https://www.vegasodds.com/nfl/week-17-spreads/"
   ],
   [
    "CBS Sports - tabla NFL",
    "https://www.cbssports.com/nfl/standings/"
   ],
   [
-   "RG.org - Premier jornada 17 (BetRivers)",
-   "https://rg.org/news/soccer/hull-vs-liverpool-newcastle-vs-man-city-premier-league-week-17-odds"
-  ],
-  [
-   "MightyTips - Newcastle vs Man City",
-   "https://www.mightytips.com/football-predictions/newcastle-united-vs-manchester-city-prediction-26-12-2026/"
-  ],
-  [
-   "MightyTips - Tottenham vs Bournemouth",
-   "https://www.mightytips.com/football-predictions/tottenham-vs-bournemouth-prediction-26-12-2026/"
-  ],
-  [
-   "Squawka - Newcastle vs Man City",
-   "https://www.squawka.com/en/news/previews/newcastle-vs-manchester-city-predictions-betting-tips-26-12-26/"
-  ],
-  [
-   "SI - calendario Premier en Navidad",
-   "https://www.si.com/soccer/full-premier-league-2026-27-christmas-schedule"
+   "ESPN - tabla NFL",
+   "https://www.espn.com/nfl/standings"
   ],
   [
    "VAVEL - tabla Premier",
    "https://www.vavel.com/en/data/premier-league/standings/"
   ],
   [
-   "Football Web Pages - tabla Premier",
-   "https://www.footballwebpages.co.uk/league-table/premier-league"
+   "SoccerNews - tabla Premier",
+   "https://www.soccernews.com/soccer-stats/english-premier-league/league-table/2026/"
+  ],
+  [
+   "Stats Insider - Aston Villa vs Liverpool",
+   "https://www.statsinsider.com.au/news/aston-villa-vs-liverpool-prediction-and-tips-31-december-2026"
+  ],
+  [
+   "Betfred - partidos del 29 y 30 dic",
+   "https://insights.betfred.com/football/fixtures/30-12-2026/"
   ]
  ],
  "reglas": {
@@ -76,8 +68,8 @@ window.PICKS = {
    "real": 43.5
   }
  },
- "partidos_analizados": 22,
- "candidatos": 38,
+ "partidos_analizados": 18,
+ "candidatos": 18,
  "descartados": [],
  "picks": [],
  "escalera": [],
@@ -89,7 +81,7 @@ window.PICKS = {
  "grupos": {
   "NFL": {
    "picks": 0,
-   "partidos": 16,
+   "partidos": 17,
    "ligas": [
     "NFL"
    ]
@@ -103,7 +95,7 @@ window.PICKS = {
   },
   "Futbol": {
    "picks": 0,
-   "partidos": 6,
+   "partidos": 1,
    "ligas": [
     "Premier League"
    ]
