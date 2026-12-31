@@ -1,6 +1,6 @@
 # ============================================
 # EDICION DE PICKLAB
-# Edicion: lunes 28 de diciembre de 2026 (MNF Giants @ Lions, NFL semana 17 y Aston Villa-Liverpool)
+# Edicion: jueves 31 de diciembre de 2026 (NFL semana 17 con spreads y totales, y Arsenal-Ipswich)
 #
 # Aqui van los datos que se juntan a mano (estadisticas, contexto y, si la API
 # no los trae, momios). La decision de cada pick la toma motor.py.
@@ -17,8 +17,8 @@ import motor
 import api_picks
 import historial
 
-EDICION = "lunes 28 de diciembre"
-FECHA_EDICION = "2026-12-28"  # para el historial (AAAA-MM-DD)
+EDICION = "jueves 31 de diciembre"
+FECHA_EDICION = "2026-12-31"  # para el historial (AAAA-MM-DD)
 
 sin_comision = motor.sin_comision
 
@@ -30,15 +30,15 @@ def texto_linea(punto):
 
 # ---------- NBA: props de esta noche ----------
 
-# Lunes 28 dic: no se encontraron props NBA de hoy (2026) con linea y momio; las paginas de props que salieron
-# eran de 2025 o de otros dias.
+# Jueves 31 dic: no se encontraron props NBA de hoy (2026) con linea y momio; las paginas de props que salieron
+# eran del 31 dic de 2025 o de otros dias.
 PROPS_NBA = [
 ]
 
 
 # ---------- NFL: props de jugadores ----------
 # Mismo formato. Valores: todos los partidos que jugo en 2026 (NFL.com game logs), del mas viejo al mas nuevo.
-# Lunes 28 dic: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
+# Jueves 31 dic: sin props NFL con momio de los dos lados y game logs verificados en esta edicion
 PROPS_NFL = [
 ]
 
@@ -57,48 +57,47 @@ DRAFTEA = [
 ]
 
 
-# ---------- NFL: MNF (lunes 28 dic) y semana 17 (jueves 31 dic a lunes 4 ene) ----------
+# ---------- NFL: semana 17 (jueves 31 dic a lunes 4 ene) ----------
 # Equipo: (partidos jugados, puntos a favor, puntos en contra)
-# Tabla de CBS Sports despues del domingo 27 dic (semana 16, sin el MNF). Se comparo con ESPN (antes del domingo):
-# los 9 partidos del domingo cuadran exactos en los dos lados (puntos a favor de uno = en contra del otro).
+# Tabla de CBS Sports despues del domingo 27 dic (semana 16), comparada con ESPN. Se le sumo el MNF del 28 dic:
+# Lions 17 - 10 Giants (AP/ABC7, theScore y FOX Sports).
 NFL_EQUIPOS = {
     "BUF": ("Bills", 15, 448, 329), "NE": ("Patriots", 15, 314, 340), "NYJ": ("Jets", 15, 335, 328),
     "MIA": ("Dolphins", 15, 229, 393), "CIN": ("Bengals", 15, 418, 339), "PIT": ("Steelers", 15, 282, 272),
     "CLE": ("Browns", 15, 288, 303), "BAL": ("Ravens", 15, 333, 386), "JAX": ("Jaguars", 15, 406, 257),
     "HOU": ("Texans", 15, 341, 309), "IND": ("Colts", 15, 305, 392), "TEN": ("Titans", 15, 298, 408),
     "DEN": ("Broncos", 15, 357, 323), "KC": ("Chiefs", 15, 358, 248), "LV": ("Raiders", 15, 355, 422),
-    "LAC": ("Chargers", 15, 274, 390), "NYG": ("Giants", 14, 314, 328), "WSH": ("Commanders", 15, 325, 338),
+    "LAC": ("Chargers", 15, 274, 390), "NYG": ("Giants", 15, 324, 345), "WSH": ("Commanders", 15, 325, 338),
     "DAL": ("Cowboys", 15, 432, 447), "PHI": ("Eagles", 15, 274, 383), "CHI": ("Bears", 15, 406, 317),
-    "DET": ("Lions", 14, 401, 319), "MIN": ("Vikings", 15, 288, 245), "GB": ("Packers", 15, 356, 335),
+    "DET": ("Lions", 15, 418, 329), "MIN": ("Vikings", 15, 288, 245), "GB": ("Packers", 15, 356, 335),
     "CAR": ("Panthers", 15, 422, 380), "TB": ("Buccaneers", 15, 342, 332), "NO": ("Saints", 15, 352, 397),
     "ATL": ("Falcons", 15, 271, 380), "SF": ("49ers", 15, 436, 299), "SEA": ("Seahawks", 15, 359, 245),
     "LAR": ("Rams", 15, 339, 287), "ARI": ("Cardinals", 15, 277, 464),
 }
 
 # visitante, local, spread del local, momio visitante, momio local, total, over, under, hora UTC, neutral, casa
-# Spread: ninguna fuente dio el momio de los dos lados, asi que va None y el spread NO se evalua (solo totales).
-# MNF: total 50.5 con Over -107 / Under -112 (FOX Sports, 27 dic); spread Lions -5.5 a -6.5 sin momio de ambos lados.
-# Semana 17: totales con Over y Under de DraftKings (SI, 28 dic); horarios y lineas comparados con ESPN (DraftKings):
-# los totales coinciden o difieren 1 punto.
-CASA_NFL = "DraftKings (SI)"
+# Jueves 31 dic: spread y total con momio de los DOS lados de FanDuel Sportsbook (FanDuel Research, 29 dic).
+# Se comparo con bet365 (FOX Sports, 30 dic): mismos spreads y totales en 11 de 16 partidos; en los otros 5 difieren
+# medio punto o un punto (Colts-Browns, Giants-Cowboys, Broncos-Patriots, Vikings-Jets y Lions-Bears).
+# Horarios de la edicion del 28 dic (ESPN).
+CASA_NFL = "FanDuel"
 NFL_PARTIDOS = [
-    ("NYG", "DET", -5.5, None, None, 50.5, -107, -112, "2026-12-29T01:15:00Z", False, "FOX Sports (casa no indicada)"),
-    ("BAL", "CIN", -7, None, None, 50.5, -110, -110, "2027-01-01T01:15:00Z", False),
-    ("WSH", "JAX", -7.5, None, None, 46.5, -110, -110, "2027-01-02T21:30:00Z", False),
-    ("KC", "LAC", 7.5, None, None, 45.5, -110, -110, "2027-01-03T01:00:00Z", False),
-    ("NYG", "DAL", -2.5, None, None, 52.5, -110, -110, "2027-01-03T18:00:00Z", False),
-    ("LAR", "TB", 3.5, None, None, 40.5, -110, -110, "2027-01-03T18:00:00Z", False),
-    ("BUF", "MIA", 15.5, None, None, 46.5, -110, -110, "2027-01-03T18:00:00Z", False),
-    ("IND", "CLE", -6, None, None, 40.5, -104, -115, "2027-01-03T18:00:00Z", False),
-    ("MIN", "NYJ", 4.5, None, None, 39.5, -110, -110, "2027-01-03T18:00:00Z", False),
-    ("NO", "ATL", 2.5, None, None, 44.5, -110, -110, "2027-01-03T18:00:00Z", False),
-    ("PIT", "TEN", 2.5, None, None, 38.5, -110, -110, "2027-01-03T18:00:00Z", False),
-    ("SEA", "CAR", 3.5, None, None, 46.5, -104, -116, "2027-01-03T18:00:00Z", False),
-    ("LV", "ARI", 5.5, None, None, 46.5, -110, -110, "2027-01-03T21:05:00Z", False),
-    ("DET", "CHI", -3.5, None, None, 51.5, -110, -110, "2027-01-03T21:25:00Z", False),
-    ("PHI", "SF", -17.5, None, None, 46.5, -110, -110, "2027-01-03T21:25:00Z", False),
-    ("DEN", "NE", 3.5, None, None, 39.5, -110, -110, "2027-01-04T01:20:00Z", False),
-    ("HOU", "GB", -4.5, None, None, 45.5, -110, -110, "2027-01-05T01:15:00Z", False),
+    ("BAL", "CIN", -10.5, -105, -115, 51.5, -115, -105, "2027-01-01T01:15:00Z", False),
+    ("WSH", "JAX", -6.5, -110, -110, 43.5, -112, -108, "2027-01-02T21:30:00Z", False),
+    ("KC", "LAC", 7.5, -105, -115, 43.5, -115, -105, "2027-01-03T01:00:00Z", False),
+    ("NYG", "DAL", -2.5, 104, -124, 53.5, -110, -110, "2027-01-03T18:00:00Z", False),
+    ("LAR", "TB", 3.5, -115, -105, 40.5, -110, -110, "2027-01-03T18:00:00Z", False),
+    ("BUF", "MIA", 16.5, -115, -105, 43.5, -120, 100, "2027-01-03T18:00:00Z", False),
+    ("IND", "CLE", -5.5, 100, -120, 40.5, -120, 100, "2027-01-03T18:00:00Z", False),
+    ("MIN", "NYJ", 4.5, 100, -120, 38.5, -105, -115, "2027-01-03T18:00:00Z", False),
+    ("NO", "ATL", 2.5, -110, -110, 44.5, -115, -105, "2027-01-03T18:00:00Z", False),
+    ("PIT", "TEN", 2.5, -110, -110, 38.5, -105, -115, "2027-01-03T18:00:00Z", False),
+    ("SEA", "CAR", 3.5, -105, -115, 45.5, -108, -112, "2027-01-03T18:00:00Z", False),
+    ("LV", "ARI", 5.5, -112, -108, 46.5, -112, -108, "2027-01-03T21:05:00Z", False),
+    ("DET", "CHI", -5.5, -106, -114, 50.5, -105, -115, "2027-01-03T21:25:00Z", False),
+    ("PHI", "SF", -17.5, -120, 100, 40.5, -120, 100, "2027-01-03T21:25:00Z", False),
+    ("DEN", "NE", 3, 100, -120, 38.5, -115, -105, "2027-01-04T01:20:00Z", False),
+    ("HOU", "GB", -3.5, -110, -110, 41.5, -110, -110, "2027-01-05T01:15:00Z", False),
 ]
 
 
@@ -120,8 +119,8 @@ NHL_EQUIPOS = {
 }
 
 # visitante, local, linea, over, under, hora UTC, casa
-# Lunes 28 dic: 7 partidos, pero solo se encontro un resumen de CBS con Over y Under en lineas distintas (6 y 6.5),
-# sin casa y con horarios que no cuadran con FantasyData; y la tabla de goles no se pudo actualizar. Sin NHL.
+# Jueves 31 dic: 8 partidos con total en FantasyData (6.5 o 5.5) pero sin momio de Over/Under ni casa, y la tabla
+# de goles sigue sin actualizar desde el 19 dic. Sin NHL.
 CASA_NHL = "Casa no indicada"
 NHL_PARTIDOS = [
 ]
@@ -131,7 +130,8 @@ NHL_PARTIDOS = [
 # Formato: (partidos, goles a favor, goles en contra); partidos: (local, visitante, linea, over, under, hora UTC, casa)
 # Tabla despues de la jornada 17 (VAVEL, actualizada 27 dic 19:00 GMT; SoccerNews coincide en los 14 equipos que
 # ya tenia con 17 partidos, y los otros 6 cuadran con los resultados del 27 dic).
-# Momio: Stats Insider (28 dic), Over/Under 2.5 en decimal 1.44 / 2.75 (casa no indicada).
+# OJO: no se pudo actualizar con la jornada 18 (29-30 dic); es la tabla verificada mas reciente (17 partidos).
+# Momio: The Football Faithful (31 dic), William Hill Over 2.5 a 1.40 y Under 2.5 a 2.75 (decimal).
 EPL_EQUIPOS = {
     "Arsenal": (17, 29, 15), "Man City": (17, 34, 22), "Brighton": (17, 36, 11), "Liverpool": (17, 24, 17),
     "Aston Villa": (17, 31, 23), "Leeds": (17, 22, 14), "Brentford": (17, 29, 17), "Chelsea": (17, 33, 30),
@@ -140,7 +140,7 @@ EPL_EQUIPOS = {
     "Man United": (17, 23, 35), "Fulham": (17, 15, 27), "Crystal Palace": (17, 23, 39), "Ipswich": (17, 18, 35),
 }
 EPL_PARTIDOS = [
-    ("Aston Villa", "Liverpool", 2.5, a_americano(1.44), a_americano(2.75), "2026-12-30T20:15:00Z", "Stats Insider (casa no indicada)"),
+    ("Arsenal", "Ipswich", 2.5, a_americano(1.40), a_americano(2.75), "2027-01-02T15:00:00Z", "William Hill"),
 ]
 SERIEA_EQUIPOS = {
     "Lazio": (15, 34, 13), "Inter": (15, 43, 24), "AC Milan": (15, 31, 15), "Roma": (15, 41, 14), "Como": (15, 25, 13),
@@ -171,11 +171,11 @@ UCL_PARTIDOS = []
 BR = "https://www.basketball-reference.com/boxscores/"
 CBS = "https://www.cbssports.com/nfl/gametracker/boxscore/"
 ULTIMO_DUELO = {
-    # Lunes 28 dic: Giants-Lions (Lions 34-27 en tiempo extra, 23 nov 2025) solo en una fuente (ABC7/AP); no se puso.
+    # Jueves 31 dic: no se verifico con 2 fuentes ningun ultimo enfrentamiento de la semana 17.
 }
 
 # Ultimo partido de cada jugador contra el rival de hoy: pts, reb, ast, tri (triples metidos), min (minutos)
-# Lunes 28 dic: sin props, no aplica.
+# Jueves 31 dic: sin props, no aplica.
 ULTIMO_DUELO_JUGADOR = {
 }
 
@@ -248,8 +248,8 @@ CONTEXTO_JUGADOR = {
 
 # Por partido (clave "evento" o, para la API, el texto "Visitante @ Local")
 CONTEXTO_EVENTO = {
-    # Lunes 28 dic: las bajas de Giants-Lions no coinciden entre FOX Sports y Predictem (Adebo, Banks, Runyan Jr.)
-    # y las de Premier eran alineaciones posibles: no se puso contexto sin confirmar.
+    # Jueves 31 dic: los reportes de lesiones de semana 17 que salieron eran de 2025; la nota de VSiN habla de una
+    # lesion de Lamar Jackson sin estatus oficial. Saka (Arsenal) solo en una fuente. No se puso contexto sin confirmar.
 }
 
 # Estadisticas por liga para el modelo de los picks de la API (pj, a favor, en contra).
@@ -626,30 +626,29 @@ def main():
               ", ".join(str(p["linea"]) + " " + str(p["prob"]) + "% (" + str(p["aciertos"]) + "/" + str(p["partidos"]) + ", min " + str(p["momio_minimo"]) + ")" for p in e["pasos"]))
 
 
-NOTA = ("Edicion del " + EDICION + " (a mano, sin la API): Monday Night Football Giants @ Lions (total 50.5, FOX Sports), "
-        "los totales de los 16 partidos de la semana 17 de la NFL (31 dic a 4 ene; DraftKings via SI, comparados con ESPN) "
-        "y Aston Villa vs Liverpool del miercoles 30 (Over/Under 2.5). Tabla NFL actualizada con la semana 16 (CBS y ESPN). "
-        "Spreads NFL sin evaluar: ninguna fuente dio el momio de los dos lados. "
-        "No entraron: props NBA (no se encontraron lineas de hoy con momio), NHL (momios sin par en la misma linea y tabla sin actualizar), "
-        "los otros 9 partidos de Premier del 29-30 dic (sin Over/Under verificado), Champions y Europa League (descanso), "
-        "LaLiga, Serie A, Bundesliga, Ligue 1 y Liga MX (sin partidos lunes a miercoles), UFC y tenis. "
+NOTA = ("Edicion del " + EDICION + " (a mano, sin la API): los 16 partidos de la semana 17 de la NFL (31 dic a 4 ene) "
+        "con spread y total con momio de los dos lados (FanDuel, comparado con bet365 via FOX Sports), y Arsenal vs Ipswich "
+        "del sabado 2 (Over/Under 2.5 de William Hill). Tabla NFL con el MNF (Lions 17-10 Giants). "
+        "Ojo: la tabla de Premier es de la jornada 17 (no se pudo actualizar con la 18). "
+        "No entraron: props NBA (no se encontraron lineas de hoy con momio), NHL (totales sin momio y tabla sin actualizar), "
+        "el resto de Premier del 1-4 ene (sin Over y Under de la misma casa), LaLiga, Serie A, Bundesliga, Ligue 1, "
+        "Champions, Europa League y Liga MX (descanso o sin momios verificados), UFC y tenis. "
+        "Sin contexto de lesiones: no se encontro un reporte oficial de la semana 17 de 2026. "
         "Los momios cambian: revisa tu casa antes de apostar. "
         "Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.")
 
 FUENTES = [
-    ["FOX Sports - Giants @ Lions (momios y lesiones)", "https://www.foxsports.com/nfl/week-16-new-york-giants-vs-detroit-lions-dec-28-2026-game-boxscore-11129?tab=odds"],
-    ["Covers - Giants vs Lions", "https://www.covers.com/nfl/giants-vs-lions-prediction-picks-odds-early-leans-week-16-2026"],
-    ["Predictem - Giants at Lions", "https://www.predictem.com/nfl/giants-at-lions-prediction-odds-mnf-week-16-pick/"],
-    ["ABC7 / AP - previa Giants-Lions", "https://abc7ny.com/post/lions-giants-meet-monday-night-motown-both-hoping-take-step-winning-division-title/20193921/"],
-    ["SI - momios semana 17 (DraftKings)", "https://www.si.com/betting/nfl-week-17-opening-odds-for-every-game-broncos-favored-vs-patriots-on-sunday-night-bengals-packers-favored-2026"],
-    ["ESPN - calendario y lineas semana 17", "https://www.espn.com/nfl/schedule/_/week/17/year/2026/seasontype/2"],
-    ["VegasOdds - spreads semana 17", "https://www.vegasodds.com/nfl/week-17-spreads/"],
+    ["FanDuel Research - spread y total semana 17", "https://fanduel.com/research/nfl-schedule-odds-week-17-spread-total-every-game"],
+    ["FOX Sports - momios semana 17 (bet365)", "https://www.foxsports.com/stories/nfl/2026-nfl-odds-week-17-lines-spreads-results-all-16-games"],
+    ["VSiN - Ravens vs Bengals", "https://vsin.com/nfl/ravens-vs-bengals-predictions-week-17-thursday-night-football-odds-picks-and-player-props/"],
+    ["ABC7 / AP - Lions 17, Giants 10", "https://abc7ny.com/post/gibbs-scores-2-tds-helps-lions-hold-17-10-win-giants-set-matchup-bears/20203470/"],
+    ["theScore - Lions vencen a Giants", "https://www.thescore.com/nfl/news/3695137/gibbs-pitches-in-2-t-ds-lions-hang-on-for-mnf-win-over-giants"],
     ["CBS Sports - tabla NFL", "https://www.cbssports.com/nfl/standings/"],
-    ["ESPN - tabla NFL", "https://www.espn.com/nfl/standings"],
+    ["ESPN - calendario semana 17", "https://www.espn.com/nfl/schedule/_/week/17/year/2026/seasontype/2"],
+    ["The Football Faithful - Arsenal vs Ipswich", "https://thefootballfaithful.com/arsenal-vs-ipswich-town-prediction-odds-02-01-2027/"],
+    ["bets.co.za - Premier 2 ene 2027", "https://www.bets.co.za/soccer/english-premier-league/english-premier-league-predictions-2-january-2027-20261231-0022/"],
     ["VAVEL - tabla Premier", "https://www.vavel.com/en/data/premier-league/standings/"],
-    ["SoccerNews - tabla Premier", "https://www.soccernews.com/soccer-stats/english-premier-league/league-table/2026/"],
-    ["Stats Insider - Aston Villa vs Liverpool", "https://www.statsinsider.com.au/news/aston-villa-vs-liverpool-prediction-and-tips-31-december-2026"],
-    ["Betfred - partidos del 29 y 30 dic", "https://insights.betfred.com/football/fixtures/30-12-2026/"],
+    ["FantasyData - NHL 31 dic", "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-31"],
 ]
 
 if __name__ == "__main__":

@@ -1,61 +1,53 @@
 window.PICKS = {
- "actualizado": "2026-12-28 06:44",
+ "actualizado": "2026-12-31 09:46",
  "prueba": false,
  "manual": true,
  "api": false,
- "nota": "Edicion del lunes 28 de diciembre (a mano, sin la API): Monday Night Football Giants @ Lions (total 50.5, FOX Sports), los totales de los 16 partidos de la semana 17 de la NFL (31 dic a 4 ene; DraftKings via SI, comparados con ESPN) y Aston Villa vs Liverpool del miercoles 30 (Over/Under 2.5). Tabla NFL actualizada con la semana 16 (CBS y ESPN). Spreads NFL sin evaluar: ninguna fuente dio el momio de los dos lados. No entraron: props NBA (no se encontraron lineas de hoy con momio), NHL (momios sin par en la misma linea y tabla sin actualizar), los otros 9 partidos de Premier del 29-30 dic (sin Over/Under verificado), Champions y Europa League (descanso), LaLiga, Serie A, Bundesliga, Ligue 1 y Liga MX (sin partidos lunes a miercoles), UFC y tenis. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
+ "nota": "Edicion del jueves 31 de diciembre (a mano, sin la API): los 16 partidos de la semana 17 de la NFL (31 dic a 4 ene) con spread y total con momio de los dos lados (FanDuel, comparado con bet365 via FOX Sports), y Arsenal vs Ipswich del sabado 2 (Over/Under 2.5 de William Hill). Tabla NFL con el MNF (Lions 17-10 Giants). Ojo: la tabla de Premier es de la jornada 17 (no se pudo actualizar con la 18). No entraron: props NBA (no se encontraron lineas de hoy con momio), NHL (totales sin momio y tabla sin actualizar), el resto de Premier del 1-4 ene (sin Over y Under de la misma casa), LaLiga, Serie A, Bundesliga, Ligue 1, Champions, Europa League y Liga MX (descanso o sin momios verificados), UFC y tenis. Sin contexto de lesiones: no se encontro un reporte oficial de la semana 17 de 2026. Los momios cambian: revisa tu casa antes de apostar. Solo se publica con 55% o mas, 3% o mas de ventaja y nivel A o B.",
  "fuentes": [
   [
-   "FOX Sports - Giants @ Lions (momios y lesiones)",
-   "https://www.foxsports.com/nfl/week-16-new-york-giants-vs-detroit-lions-dec-28-2026-game-boxscore-11129?tab=odds"
+   "FanDuel Research - spread y total semana 17",
+   "https://fanduel.com/research/nfl-schedule-odds-week-17-spread-total-every-game"
   ],
   [
-   "Covers - Giants vs Lions",
-   "https://www.covers.com/nfl/giants-vs-lions-prediction-picks-odds-early-leans-week-16-2026"
+   "FOX Sports - momios semana 17 (bet365)",
+   "https://www.foxsports.com/stories/nfl/2026-nfl-odds-week-17-lines-spreads-results-all-16-games"
   ],
   [
-   "Predictem - Giants at Lions",
-   "https://www.predictem.com/nfl/giants-at-lions-prediction-odds-mnf-week-16-pick/"
+   "VSiN - Ravens vs Bengals",
+   "https://vsin.com/nfl/ravens-vs-bengals-predictions-week-17-thursday-night-football-odds-picks-and-player-props/"
   ],
   [
-   "ABC7 / AP - previa Giants-Lions",
-   "https://abc7ny.com/post/lions-giants-meet-monday-night-motown-both-hoping-take-step-winning-division-title/20193921/"
+   "ABC7 / AP - Lions 17, Giants 10",
+   "https://abc7ny.com/post/gibbs-scores-2-tds-helps-lions-hold-17-10-win-giants-set-matchup-bears/20203470/"
   ],
   [
-   "SI - momios semana 17 (DraftKings)",
-   "https://www.si.com/betting/nfl-week-17-opening-odds-for-every-game-broncos-favored-vs-patriots-on-sunday-night-bengals-packers-favored-2026"
-  ],
-  [
-   "ESPN - calendario y lineas semana 17",
-   "https://www.espn.com/nfl/schedule/_/week/17/year/2026/seasontype/2"
-  ],
-  [
-   "VegasOdds - spreads semana 17",
-   "https://www.vegasodds.com/nfl/week-17-spreads/"
+   "theScore - Lions vencen a Giants",
+   "https://www.thescore.com/nfl/news/3695137/gibbs-pitches-in-2-t-ds-lions-hang-on-for-mnf-win-over-giants"
   ],
   [
    "CBS Sports - tabla NFL",
    "https://www.cbssports.com/nfl/standings/"
   ],
   [
-   "ESPN - tabla NFL",
-   "https://www.espn.com/nfl/standings"
+   "ESPN - calendario semana 17",
+   "https://www.espn.com/nfl/schedule/_/week/17/year/2026/seasontype/2"
+  ],
+  [
+   "The Football Faithful - Arsenal vs Ipswich",
+   "https://thefootballfaithful.com/arsenal-vs-ipswich-town-prediction-odds-02-01-2027/"
+  ],
+  [
+   "bets.co.za - Premier 2 ene 2027",
+   "https://www.bets.co.za/soccer/english-premier-league/english-premier-league-predictions-2-january-2027-20261231-0022/"
   ],
   [
    "VAVEL - tabla Premier",
    "https://www.vavel.com/en/data/premier-league/standings/"
   ],
   [
-   "SoccerNews - tabla Premier",
-   "https://www.soccernews.com/soccer-stats/english-premier-league/league-table/2026/"
-  ],
-  [
-   "Stats Insider - Aston Villa vs Liverpool",
-   "https://www.statsinsider.com.au/news/aston-villa-vs-liverpool-prediction-and-tips-31-december-2026"
-  ],
-  [
-   "Betfred - partidos del 29 y 30 dic",
-   "https://insights.betfred.com/football/fixtures/30-12-2026/"
+   "FantasyData - NHL 31 dic",
+   "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-31"
   ]
  ],
  "reglas": {
@@ -68,8 +60,8 @@ window.PICKS = {
    "real": 43.5
   }
  },
- "partidos_analizados": 18,
- "candidatos": 18,
+ "partidos_analizados": 17,
+ "candidatos": 33,
  "descartados": [],
  "picks": [],
  "escalera": [],
@@ -81,7 +73,7 @@ window.PICKS = {
  "grupos": {
   "NFL": {
    "picks": 0,
-   "partidos": 17,
+   "partidos": 16,
    "ligas": [
     "NFL"
    ]
